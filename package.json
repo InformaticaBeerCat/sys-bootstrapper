@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "Herramienta de escritorio multiplataforma para tareas de sysadmin",
   "main": "out/main/index.js",
+  "desktopName": "sys-bootstrapper.desktop",
   "author": "astronautmarkus",
+  "license": "MIT",
+  "homepage": "https://beercat.cl/sys-bootstrapper",
   "private": true,
   "scripts": {
     "dev": "electron-vite dev",
@@ -12,7 +15,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "dist:mac": "electron-vite build && electron-builder --mac",
     "dist:win": "electron-vite build && electron-builder --win",
-    "dist:linux": "electron-vite build && electron-builder --linux"
+    "dist:linux": "electron-vite build && electron-builder --linux",
+    "dist:deb": "electron-vite build && electron-builder --linux deb"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -62,8 +66,23 @@
       "target": "nsis"
     },
     "linux": {
-      "target": "AppImage",
-      "category": "Utility"
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icons",
+      "executableName": "sys-bootstrapper",
+      "maintainer": "astronautmarkus <astronautmarkus@gmail.com>",
+      "synopsis": "Herramienta de escritorio para tareas de sysadmin",
+      "desktop": {
+        "Name": "SYS-BOOTSTRAPPER",
+        "StartupWMClass": "sys-bootstrapper"
+      },
+      "description": "Herramienta de escritorio multiplataforma para tareas de sysadmin.\nIncluye un módulo de red con IPs privadas y públicas, caché ARP, direcciones MAC y prueba de puertos de equipos en la red local, además de configuración de herramientas del sistema."
+    },
+    "deb": {
+      "packageCategory": "admin"
     }
   },
   "allowScripts": {
