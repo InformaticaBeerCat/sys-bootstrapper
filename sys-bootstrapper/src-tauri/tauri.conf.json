@@ -1,0 +1,47 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "SYS-BOOTSTRAPPER",
+  "version": "../package.json",
+  "identifier": "com.astronautmarkus.sysbootstrapper",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "SYS-BOOTSTRAPPER",
+        "width": 1040,
+        "height": 680,
+        "minWidth": 760,
+        "minHeight": 520,
+        "backgroundColor": "#141414"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis", "deb", "appimage"],
+    "category": "DeveloperTool",
+    "homepage": "https://beercat.cl/sys-bootstrapper",
+    "shortDescription": "Herramienta de escritorio para tareas de sysadmin",
+    "longDescription": "Herramienta de escritorio multiplataforma para tareas de sysadmin.\nIncluye un módulo de red con IPs privadas y públicas, caché ARP, direcciones MAC y prueba de puertos de equipos en la red local, además de configuración de herramientas del sistema.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "section": "admin"
+      }
+    }
+  }
+}
