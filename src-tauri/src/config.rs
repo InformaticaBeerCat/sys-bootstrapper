@@ -60,6 +60,12 @@ pub fn default_working_dir(app: &AppHandle) -> Result<PathBuf> {
     Ok(base.join(APP_FOLDER_NAME))
 }
 
+/// Carpeta elegida en Configuración, o la de por defecto si aún no se eligió.
+pub fn working_dir(app: &AppHandle) -> Result<PathBuf> {
+    let chosen = read_config(app)?.working_directory;
+    if chosen.is_empty() { default_working_dir(app) } else { Ok(chosen.into()) }
+}
+
 #[tauri::command]
 pub fn config_get(app: AppHandle) -> Result<AppConfig> {
     read_config(&app)

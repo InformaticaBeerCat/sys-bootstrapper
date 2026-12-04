@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod config;
+mod tools;
 
 use tauri::{Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
@@ -44,6 +45,7 @@ async fn dialog_select_directory(window: WebviewWindow) -> Option<String> {
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             config::config_get,
             config::config_get_path,
@@ -51,6 +53,14 @@ fn main() {
             config::config_set_working_directory,
             config::config_set_language,
             dialog_select_directory,
+            tools::tool_get_all,
+            tools::tool_add,
+            tools::tool_update,
+            tools::tool_remove,
+            tools::tool_get_default_save_dir,
+            tools::tool_save_file,
+            tools::tool_file_exists,
+            tools::tool_open_dir,
         ])
         .setup(|app| {
             // Electron usaba zoomFactor 1.1 y la UI quedó maquetada a ese tamaño.

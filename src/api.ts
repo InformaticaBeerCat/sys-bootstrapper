@@ -27,7 +27,7 @@ function toolApi<Item, Input, Params>(tool: string) {
     getDefaultSaveDir: () => invoke<string>('tool_get_default_save_dir', { tool }),
     fileExists: (params: Params) => invoke<boolean>('tool_file_exists', { tool, params }),
     saveFile: (params: Params & { content: string }) => invoke<SaveFileResult>('tool_save_file', { tool, params }),
-    openDir: () => invoke<string>('tool_open_dir', { tool })
+    openDir: () => invoke<void>('tool_open_dir', { tool })
   }
 }
 
