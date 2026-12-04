@@ -41,6 +41,17 @@ Los archivos quedan en `src-tauri/target/release/bundle/`. Tauri no compila para
 | Windows | instalador NSIS (`.exe`) |
 | Linux | `.deb`, AppImage |
 
+### En GitHub Actions
+
+- **CI** (`.github/workflows/ci.yml`): en cada push a `main` y en cada pull request compila el frontend, corre clippy y los tests de Rust en macOS, Windows y Linux.
+- **Release** (`.github/workflows/release.yml`): al subir un tag `v*` arma los instaladores de los tres SO (el `.dmg` es universal: Intel y Apple Silicon) y los deja en un release borrador. El tag tiene que coincidir con la versión de `package.json`.
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+Los instaladores no van firmados: macOS pide abrir la app con clic derecho → Abrir la primera vez, y Windows SmartScreen avisa antes de instalar.
+
 ## Estructura
 
 ```
