@@ -67,7 +67,7 @@ pub struct TlsInspectResult {
 }
 
 /// Verifica como siempre, pero anota el resultado en vez de cortar la conexión: así se pueden inspeccionar
-/// también certificados vencidos o autofirmados (lo que hacía `rejectUnauthorized: false` en Node).
+/// también certificados vencidos o autofirmados.
 #[derive(Debug)]
 struct RecordingVerifier {
     inner: Arc<WebPkiServerVerifier>,
@@ -176,7 +176,7 @@ fn describe_certificate(der: &[u8]) -> Option<TlsCertificateInfo> {
                 .collect()
         })
         .unwrap_or_default();
-    // Como Node (OpenSSL): hex en mayúsculas sin los ceros a la izquierda del DER.
+    // Como lo muestra OpenSSL: hex en mayúsculas sin los ceros a la izquierda del DER.
     let serial = cert.raw_serial();
     let serial = &serial[serial.iter().position(|b| *b != 0).unwrap_or(serial.len().saturating_sub(1))..];
     let now_ms = chrono::Utc::now().timestamp_millis();
@@ -194,7 +194,7 @@ fn describe_certificate(der: &[u8]) -> Option<TlsCertificateInfo> {
     })
 }
 
-/// Mismos códigos que el `authorizationError` de Node, que es lo que traduce el frontend.
+/// Código del error de verificación (CERT_HAS_EXPIRED, ERR_TLS_CERT_ALTNAME_INVALID...) que traduce el frontend.
 fn authorization_code(error: &rustls::Error, chain: &[TlsCertificateInfo]) -> String {
     let rustls::Error::InvalidCertificate(cert_error) = error else { return error.to_string() };
     let code = match cert_error {
@@ -226,7 +226,7 @@ pub async fn inspect_tls(params: TlsInspectParams) -> TlsInspectResult {
         return TlsInspectResult { error: Some("EINVALIDHOST".into()), ..base };
     };
 
-    // Raíces de Mozilla, las mismas que trae Node, para que "autorizado" signifique lo mismo que antes.
+    // Raíces de Mozilla y no las del sistema: el veredicto es el mismo en macOS, Windows y Linux.
     let roots = RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
     let inner = match WebPkiServerVerifier::builder(Arc::new(roots)).build() {
         Ok(inner) => inner,
@@ -268,7 +268,7 @@ pub async fn inspect_tls(params: TlsInspectParams) -> TlsInspectResult {
     TlsInspectResult {
         authorized: matches!(outcome, Some(Ok(()))),
         authorization_error,
-        // "TLSv1_3" → "TLSv1.3", como getProtocol() de Node.
+        // "TLSv1_3" → "TLSv1.3".
         protocol: connection.protocol_version().map(|v| format!("{v:?}").replace('_', ".")),
         // OpenSSL nombra las suites de TLS 1.3 sin el "13" (TLS_AES_256_GCM_SHA384).
         cipher: connection.negotiated_cipher_suite().map(|s| format!("{:?}", s.suite()).replace("TLS13_", "TLS_")),

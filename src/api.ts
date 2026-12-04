@@ -80,5 +80,5 @@ const api = {
 
 export type SysBootstrapperApi = typeof api
 
-// Las vistas ya llaman a window.sysBootstrapper (venía del preload de Electron); se deja así para no tocarlas.
+// Las vistas acceden al backend por window.sysBootstrapper.
 window.sysBootstrapper = api

@@ -28,7 +28,7 @@ impl Default for AppConfig {
     }
 }
 
-/// La misma carpeta que usaba Electron, no la de Tauri (que sale del identifier), para no perder lo guardado.
+/// `<config>/sys-bootstrapper` y no el app_data_dir de Tauri (que sale del identifier), para conservar los datos de versiones anteriores.
 pub fn app_data_dir(app: &AppHandle) -> Result<PathBuf> {
     Ok(app.path().config_dir()?.join(APP_FOLDER_NAME))
 }
@@ -99,7 +99,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn lee_y_escribe_el_mismo_json_que_electron() {
+    fn json_sin_updated_at_toma_la_fecha_por_defecto() {
         let config: AppConfig = serde_json::from_str(r#"{"workingDirectory":"/tmp/x","language":null}"#).unwrap();
         assert_eq!(config.updated_at, "1970-01-01T00:00:00.000Z");
         assert_eq!(

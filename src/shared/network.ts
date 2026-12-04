@@ -8,7 +8,7 @@ export interface PrivateIpInfo {
 
 export interface PublicIpInfo {
   address: string | null
-  /** Detalle técnico del último proveedor que falló (sin traducir); el mensaje visible lo arma el renderer. */
+  /** Detalle técnico del último proveedor que falló (sin traducir); el mensaje visible lo arma la interfaz. */
   error: string | null
   kind: IpRangeKind
 }
@@ -180,7 +180,7 @@ export interface DnsLookupResult {
   records: string[]
   server: string
   elapsedMs: number
-  /** Código de error de c-ares/Node (ENOTFOUND, ENODATA, ETIMEOUT...) o mensaje. */
+  /** Código de error (ENOTFOUND, ENODATA, ETIMEOUT...) o mensaje. */
   error: string | null
 }
 

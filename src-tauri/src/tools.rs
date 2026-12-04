@@ -1,5 +1,5 @@
 //! Registros y archivos generados de las 6 herramientas (Apache, Nginx, Caddy, MySQL, PostgreSQL, MongoDB).
-//! En Electron eran 6 copias del mismo código; solo cambian el JSON, la carpeta y el campo que nombra la subcarpeta.
+//! Comparten la lógica; solo cambian el JSON, la carpeta y el campo que nombra la subcarpeta.
 //! Los registros se guardan tal como llegan del frontend, sin tipar sus campos.
 
 use std::{
@@ -38,7 +38,7 @@ fn find(name: &str) -> Result<&'static Tool> {
     TOOLS.iter().find(|tool| tool.name == name).ok_or_else(|| Error(format!("Herramienta desconocida: {name}")))
 }
 
-/// Igual que el `replace(/[^a-zA-Z0-9.-]+/g, '_')` de Electron.
+/// Cambia cada tramo de caracteres fuera de `[a-zA-Z0-9.-]` por un solo `_`.
 pub fn sanitize(name: &str) -> String {
     let mut out = String::new();
     for c in name.chars() {
@@ -211,7 +211,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn sanitize_igual_que_electron() {
+    fn sanitize_cambia_lo_no_permitido_por_guion_bajo() {
         assert_eq!(sanitize("mi base"), "mi_base");
         assert_eq!(sanitize("a__ ñb"), "a_b");
         assert_eq!(sanitize("api.example-1.com"), "api.example-1.com");

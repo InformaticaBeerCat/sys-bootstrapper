@@ -44,7 +44,7 @@ pub struct DnsLookupResult {
     records: Vec<String>,
     server: String,
     elapsed_ms: u64,
-    /// Código como los de c-ares/Node (ENOTFOUND, ENODATA, ETIMEOUT...) o el mensaje.
+    /// Código de error (ENOTFOUND, ENODATA, ETIMEOUT...) o el mensaje.
     error: Option<String>,
 }
 
@@ -106,7 +106,7 @@ async fn query_records(resolver: &TokioResolver, host: &str, kind: &str) -> Resu
             let ip: IpAddr = host.parse().map_err(|_| "EINVALIDIP".to_string())?;
             (Name::from(ip), RecordType::PTR)
         }
-        // FQDN: sin el punto final se probarían los dominios de búsqueda, cosa que resolve4() de Node no hacía.
+        // FQDN: sin el punto final se probarían también los dominios de búsqueda del sistema.
         _ => {
             let record_type: RecordType = kind.parse().map_err(|_| "EINVALIDINPUT".to_string())?;
             let name: Name = format!("{}.", host.trim_end_matches('.')).parse().map_err(|_| "EINVALIDHOST".to_string())?;
@@ -154,7 +154,7 @@ async fn query_records(resolver: &TokioResolver, host: &str, kind: &str) -> Resu
     Ok(records)
 }
 
-/// getaddrinfo, como dns.lookup() de Node: respeta /etc/hosts y el orden del SO.
+/// Resolución del SO (getaddrinfo): respeta /etc/hosts y el orden que elige el sistema.
 async fn system_records(host: &str) -> Result<Vec<String>, String> {
     let addresses = tokio::net::lookup_host((host, 0)).await.map_err(|e| lookup_error_code(&e))?;
     let mut records: Vec<String> = Vec::new();

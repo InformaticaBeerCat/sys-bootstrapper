@@ -1,5 +1,5 @@
 //! Módulo de Red. Cada comando devuelve sus fallas dentro del resultado (campo `error`), nunca rechaza:
-//! así lo esperaba el frontend desde Electron.
+//! el frontend muestra el error en el lugar del dato que faltó.
 
 pub mod addr;
 pub mod diagnostics;
@@ -13,7 +13,7 @@ pub mod tls;
 
 use std::{io, process::Stdio, time::Duration};
 
-/// Nombre de plataforma como `process.platform` de Node, que es lo que traduce el frontend.
+/// Nombre de plataforma que traduce el frontend: darwin, win32 o linux.
 pub fn platform() -> &'static str {
     match std::env::consts::OS {
         "macos" => "darwin",
@@ -66,7 +66,7 @@ pub fn describe(error: &dyn std::error::Error) -> String {
     message
 }
 
-/// Código de error con el nombre que usaba Node (ECONNREFUSED, ENOTFOUND...), que es el que traduce el frontend.
+/// Código de error (ECONNREFUSED, ENOTFOUND...) que traduce el frontend.
 pub fn io_error_code(error: &io::Error) -> String {
     let code = match error.kind() {
         io::ErrorKind::ConnectionRefused => "ECONNREFUSED",

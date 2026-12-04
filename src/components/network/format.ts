@@ -69,7 +69,7 @@ export function dnsServerLabel(address: string, t: Dictionary): string | null {
 }
 
 /**
- * Traduce los códigos de error que manda el main (c-ares, sockets, TLS) a un texto legible,
+ * Traduce los códigos de error que manda el backend (DNS, sockets, TLS) a un texto legible,
  * dejando el código entre paréntesis para quien quiera buscarlo. Los EINVALID* son propios de la app.
  */
 export function describeNetError(code: string, t: Dictionary): string {

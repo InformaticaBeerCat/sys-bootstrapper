@@ -114,7 +114,7 @@ export const en: Dictionary = {
     online: 'Online',
     offline: 'Offline',
     connectionEstimate: (type: string, downlink: number, rtt: number) =>
-      `Chromium estimates ${type.toUpperCase()} · ~${downlink} Mbps · ${rtt} ms`,
+      `Estimate: ${type.toUpperCase()} · ~${downlink} Mbps · ${rtt} ms`,
     gateway: 'Default gateway',
     noGateway: 'No gateway',
     viaInterface: (name: string) => `Via ${name}`,
@@ -268,7 +268,7 @@ export const en: Dictionary = {
     chain: 'Certificate chain',
     moreNames: (count: number) => `+${count} more`,
     trustStoreNote:
-      "Trust is checked against Node.js's bundled root certificates, not the system store: a corporate CA will show up as untrusted.",
+      "Trust is checked against Mozilla's root certificates bundled with the app, not the system store: a corporate CA will show up as untrusted.",
     validation: {
       hostRequired: 'Enter a host or domain.',
       serverRequired: "Enter the DNS server's IP.",

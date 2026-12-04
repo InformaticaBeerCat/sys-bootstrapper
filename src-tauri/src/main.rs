@@ -26,7 +26,7 @@ impl serde::Serialize for Error {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// Mismo formato que `Date.prototype.toISOString()`, que es el que ya tienen los JSON guardados.
+/// Fecha UTC en ISO 8601 con milisegundos (2026-01-01T00:00:00.000Z), el formato de las fechas guardadas.
 pub fn now_iso() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
 }
@@ -84,7 +84,7 @@ fn main() {
             network::network_save_report,
         ])
         .setup(|app| {
-            // Electron usaba zoomFactor 1.1 y la UI quedó maquetada a ese tamaño.
+            // La UI está maquetada para un zoom de 1.1.
             if let Some(window) = app.get_webview_window("main") {
                 window.set_zoom(1.1)?;
             }

@@ -211,7 +211,7 @@ struct RawInterface {
     addresses: Vec<Addr>,
 }
 
-/// Lo mismo que `os.networkInterfaces()`: una entrada por interfaz con todas sus direcciones.
+/// Una entrada por interfaz con todas sus direcciones.
 fn raw_interfaces() -> Vec<RawInterface> {
     let mut list: Vec<RawInterface> = Vec::new();
     for entry in network_interface::NetworkInterface::show().unwrap_or_default() {
@@ -229,7 +229,7 @@ fn raw_interfaces() -> Vec<RawInterface> {
             }),
         }
     }
-    // getifaddrs también trae las que no tienen IP (gif0, stf0...); Node las omitía.
+    // getifaddrs también trae interfaces sin IP (gif0, stf0...), que no tienen nada que mostrar.
     list.retain(|raw| !raw.addresses.is_empty());
     list
 }
@@ -253,7 +253,7 @@ fn to_interface_address(address: &Addr) -> InterfaceAddress {
     }
 }
 
-/// Orden "natural" como `localeCompare(..., { numeric: true })`: en2 antes que en10.
+/// Orden natural: en2 antes que en10.
 fn natural_cmp(a: &str, b: &str) -> Ordering {
     let chunks = |s: &str| -> Vec<(bool, String)> {
         let mut out: Vec<(bool, String)> = Vec::new();

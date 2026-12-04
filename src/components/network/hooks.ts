@@ -16,7 +16,7 @@ export function useCopyToClipboard(): [boolean, (text: string) => void] {
   return [copied, copy]
 }
 
-/** navigator.onLine en vivo: Chromium emite online/offline cuando cambia el estado de la red. */
+/** navigator.onLine en vivo: el webview emite online/offline cuando cambia el estado de la red. */
 export function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(() => navigator.onLine)
   useEffect(() => {
@@ -31,7 +31,7 @@ export function useOnlineStatus(): boolean {
   return online
 }
 
-/** Network Information API de Chromium (no está en los tipos DOM estándar de TypeScript). */
+/** Network Information API: solo existe en webviews basados en Chromium (WebView2 en Windows); no está en los tipos DOM de TypeScript. */
 interface NetworkInformationLike extends EventTarget {
   effectiveType?: string
   downlink?: number
@@ -50,7 +50,7 @@ function readConnection(connection: NetworkInformationLike | undefined): Connect
 }
 
 /**
- * Estimación de calidad de enlace que calcula Chromium con el tráfico reciente. Por privacidad
+ * Estimación de calidad de enlace que calcula el webview con el tráfico reciente. Por privacidad
  * redondea el RTT a 25 ms y topa el downlink en 10 Mbps, así que sirve de referencia, no de medición.
  */
 export function useConnectionEstimate(): ConnectionEstimate | null {

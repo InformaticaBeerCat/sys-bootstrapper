@@ -102,7 +102,7 @@ fn parse_windows_proxy(output: &str) -> String {
 
 async fn resolve_proxy_info() -> ProxyInfo {
     let env = read_proxy_env();
-    // shortcut: no evalúa PAC ni WPAD (Chromium sí lo hacía); si hace falta, usar un intérprete de PAC.
+    // shortcut: no evalúa PAC ni WPAD; si hace falta, usar un intérprete de PAC.
     let rule = match platform() {
         "darwin" => run_command("scutil", &["--proxy"], false).await.map(|o| parse_scutil_proxy(&o)),
         "win32" => run_command(
@@ -124,7 +124,7 @@ async fn resolve_proxy_info() -> ProxyInfo {
     }
 }
 
-/// Lo mismo que `dns.getServers()` de Node: los servidores de /etc/resolv.conf o del registro de Windows.
+/// Servidores DNS del sistema: los de /etc/resolv.conf o los del registro de Windows.
 fn system_dns_servers() -> Vec<String> {
     let Ok((config, _)) = hickory_resolver::system_conf::read_system_conf() else { return Vec::new() };
     let mut servers: Vec<String> = Vec::new();

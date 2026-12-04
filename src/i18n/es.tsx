@@ -120,7 +120,7 @@ export const es = {
     online: 'En línea',
     offline: 'Sin conexión',
     connectionEstimate: (type: string, downlink: number, rtt: number) =>
-      `Chromium estima ${type.toUpperCase()} · ~${downlink} Mbps · ${rtt} ms`,
+      `Estimación: ${type.toUpperCase()} · ~${downlink} Mbps · ${rtt} ms`,
     gateway: 'Puerta de enlace',
     noGateway: 'Sin gateway',
     viaInterface: (name: string) => `Vía ${name}`,
@@ -277,7 +277,7 @@ export const es = {
     chain: 'Cadena de certificados',
     moreNames: (count: number) => `+${count} más`,
     trustStoreNote:
-      'La confianza se valida contra los certificados raíz de Node.js, no contra el almacén del sistema: una CA corporativa aparecerá como no confiable.',
+      'La confianza se valida contra los certificados raíz de Mozilla que trae la app, no contra el almacén del sistema: una CA corporativa aparecerá como no confiable.',
     validation: {
       hostRequired: 'Ingresa un host o dominio.',
       serverRequired: 'Ingresa la IP del servidor DNS.',
@@ -285,7 +285,7 @@ export const es = {
       tooManyPorts: (max: number) => `Máximo ${max} puertos por prueba.`,
       invalidPort: 'Puerto inválido (1-65535).'
     },
-    /** Códigos que manda el proceso main (c-ares, sockets, TLS); se muestran con el código entre paréntesis. */
+    /** Códigos que manda el backend (DNS, sockets, TLS); se muestran con el código entre paréntesis. */
     errors: {
       ENOTFOUND: 'El nombre no existe (NXDOMAIN)',
       ENODATA: 'No hay registros de ese tipo',
