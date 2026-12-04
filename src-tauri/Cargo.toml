@@ -1,0 +1,14 @@
+[package]
+name = "sys-bootstrapper"
+version = "0.1.0"
+description = "Herramienta de escritorio multiplataforma para tareas de sysadmin"
+authors = ["astronautmarkus"]
+license = "MIT"
+edition = "2024"
+rust-version = "1.92"
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.0", features = [] }
