@@ -1,10 +1,57 @@
 // Evita la ventana de consola extra en Windows en release. NO QUITAR.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use tauri::Manager;
+mod config;
+
+use tauri::{Manager, WebviewWindow};
+use tauri_plugin_dialog::DialogExt;
+
+/// Error de los comandos: llega al frontend como el texto del error.
+#[derive(Debug)]
+pub struct Error(String);
+
+impl<E: std::error::Error> From<E> for Error {
+    fn from(error: E) -> Self {
+        Self(error.to_string())
+    }
+}
+
+impl serde::Serialize for Error {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
+        serializer.serialize_str(&self.0)
+    }
+}
+
+pub type Result<T> = std::result::Result<T, Error>;
+
+/// Mismo formato que `Date.prototype.toISOString()`, que es el que ya tienen los JSON guardados.
+pub fn now_iso() -> String {
+    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
+}
+
+// async: el diálogo bloquea hasta que el usuario elige, y un comando sync correría en el hilo principal.
+#[tauri::command]
+async fn dialog_select_directory(window: WebviewWindow) -> Option<String> {
+    window
+        .dialog()
+        .file()
+        .set_parent(&window)
+        .set_can_create_directories(true)
+        .blocking_pick_folder()
+        .map(|path| path.to_string())
+}
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .invoke_handler(tauri::generate_handler![
+            config::config_get,
+            config::config_get_path,
+            config::config_get_default_working_directory,
+            config::config_set_working_directory,
+            config::config_set_language,
+            dialog_select_directory,
+        ])
         .setup(|app| {
             // Electron usaba zoomFactor 1.1 y la UI quedó maquetada a ese tamaño.
             if let Some(window) = app.get_webview_window("main") {
