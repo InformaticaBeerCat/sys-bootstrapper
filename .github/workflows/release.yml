@@ -21,6 +21,9 @@ jobs:
           - os: windows-latest
             args: ''
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: sys-bootstrapper
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: sys-bootstrapper/package-lock.json
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -36,7 +40,7 @@ jobs:
 
       - uses: swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: sys-bootstrapper/src-tauri
 
       - name: Dependencias de Tauri (Linux)
         if: runner.os == 'Linux'
@@ -50,6 +54,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          projectPath: sys-bootstrapper
           tagName: v__VERSION__
           releaseName: SYS-BOOTSTRAPPER v__VERSION__
           releaseDraft: true

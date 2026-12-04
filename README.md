@@ -20,7 +20,10 @@ La interfaz está en español e inglés. Los manuales de usuario están en [`doc
 
 ## Desarrollo
 
+El código está en [`sys-bootstrapper/`](sys-bootstrapper); los comandos se corren desde ahí.
+
 ```bash
+cd sys-bootstrapper
 npm install
 npm run tauri dev
 ```
@@ -33,7 +36,7 @@ npm run tauri dev
 npm run tauri build
 ```
 
-Los archivos quedan en `src-tauri/target/release/bundle/`. Tauri no compila para otros sistemas: cada instalador se arma en su propio SO.
+Los archivos quedan en `sys-bootstrapper/src-tauri/target/release/bundle/`. Tauri no compila para otros sistemas: cada instalador se arma en su propio SO.
 
 | SO | Formatos |
 |---|---|
@@ -44,7 +47,7 @@ Los archivos quedan en `src-tauri/target/release/bundle/`. Tauri no compila para
 ### En GitHub Actions
 
 - **CI** (`.github/workflows/ci.yml`): en cada push a `main` y en cada pull request compila el frontend, corre clippy y los tests de Rust en macOS, Windows y Linux.
-- **Release** (`.github/workflows/release.yml`): al subir un tag `v*` arma los instaladores de los tres SO (el `.dmg` es universal: Intel y Apple Silicon) y los deja en un release borrador. El tag tiene que coincidir con la versión de `package.json`.
+- **Release** (`.github/workflows/release.yml`): al subir un tag `v*` arma los instaladores de los tres SO (el `.dmg` es universal: Intel y Apple Silicon) y los deja en un release borrador. El tag tiene que coincidir con la versión de `sys-bootstrapper/package.json`.
 
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
@@ -55,11 +58,13 @@ Los instaladores no van firmados: macOS pide abrir la app con clic derecho → A
 ## Estructura
 
 ```
-src/            interfaz React
-src/api.ts      puente hacia los comandos de Rust
-src/shared/     tipos compartidos por las vistas
-src-tauri/      backend en Rust y configuración de Tauri
-docs/manual/    manuales de usuario (ES / EN)
+.github/workflows/            CI y releases
+docs/manual/                  manuales de usuario (ES / EN)
+sys-bootstrapper/             el código de la app
+├── src/                      interfaz React
+│   ├── api.ts                puente hacia los comandos de Rust
+│   └── shared/               tipos compartidos por las vistas
+└── src-tauri/                backend en Rust y configuración de Tauri
 ```
 
 ## Datos
