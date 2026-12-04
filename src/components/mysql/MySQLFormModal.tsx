@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MySQLPrivilegePreset, MySQLScriptInput } from '../../../electron/shared/databases/mysql'
+import type { MySQLPrivilegePreset, MySQLScriptInput } from '../../shared/databases/mysql'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generateMySQLPassword } from './generateMySQLPassword'

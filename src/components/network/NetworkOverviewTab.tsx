@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import type { NetworkOverview, PublicIpDetails } from '../../../electron/shared/network'
+import type { NetworkOverview, PublicIpDetails } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import {

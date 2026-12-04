@@ -1,4 +1,4 @@
-import type { MongoDBScript } from '../../../electron/shared/databases/mongodb'
+import type { MongoDBScript } from '../../shared/databases/mongodb'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 

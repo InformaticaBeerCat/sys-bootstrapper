@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ComponentType } from 'react'
-import type { NetworkOverview, PublicIpDetails } from '../../../electron/shared/network'
+import type { NetworkOverview, PublicIpDetails } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import {

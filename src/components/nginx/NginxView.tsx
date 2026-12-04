@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiNginx, SiNginxHex } from '@icons-pack/react-simple-icons'
-import type { NginxServer, NginxServerInput } from '../../../electron/shared/http-servers/nginx'
+import type { NginxServer, NginxServerInput } from '../../shared/http-servers/nginx'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

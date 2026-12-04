@@ -1,4 +1,4 @@
-import type { ApacheServer } from '../../../electron/shared/http-servers/apache'
+import type { ApacheServer } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 

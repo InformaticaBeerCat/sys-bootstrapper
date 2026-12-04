@@ -1,4 +1,4 @@
-import type { PostgreSQLPrivilegePreset, PostgreSQLScriptInput } from '../../../electron/shared/databases/postgresql'
+import type { PostgreSQLPrivilegePreset, PostgreSQLScriptInput } from '../../shared/databases/postgresql'
 import type { Dictionary } from '../../i18n'
 
 /**

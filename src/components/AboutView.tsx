@@ -3,7 +3,7 @@ import { useI18n } from '../contexts/I18nContext'
 import { DATABASES, HTTP_SERVERS } from '../data/tools'
 import { IconDatabase, IconGlobe, IconInfo } from '../icons'
 
-const STACK = ['Electron', 'React', 'TypeScript', 'Vite']
+const STACK = ['Tauri', 'Rust', 'React', 'TypeScript', 'Vite']
 
 export function AboutView() {
   const { t } = useI18n()

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiPostgresql, SiPostgresqlHex } from '@icons-pack/react-simple-icons'
-import type { PostgreSQLScript, PostgreSQLScriptInput } from '../../../electron/shared/databases/postgresql'
+import type { PostgreSQLScript, PostgreSQLScriptInput } from '../../shared/databases/postgresql'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

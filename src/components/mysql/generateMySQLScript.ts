@@ -1,4 +1,4 @@
-import type { MySQLScriptInput } from '../../../electron/shared/databases/mysql'
+import type { MySQLScriptInput } from '../../shared/databases/mysql'
 
 export function generateMySQLScript(config: MySQLScriptInput): string {
   const db = config.dbName

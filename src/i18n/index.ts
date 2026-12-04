@@ -1,4 +1,4 @@
-import { isLocale, type Locale } from '../../electron/shared/config'
+import { isLocale, type Locale } from '../shared/config'
 import { en } from './en'
 import { es, type Dictionary } from './es'
 

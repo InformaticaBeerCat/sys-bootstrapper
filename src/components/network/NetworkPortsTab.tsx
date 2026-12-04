@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ListeningPortsResult, ListeningSocket, SocketExposure } from '../../../electron/shared/network'
+import type { ListeningPortsResult, ListeningSocket, SocketExposure } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconInfo, IconPlug } from '../../icons'
 import { RefreshButton } from './widgets'

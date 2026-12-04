@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { MAX_PORT_CHECK, parsePortList, type PortCheckResult, type PortState } from '../../../electron/shared/network'
+import { MAX_PORT_CHECK, parsePortList, type PortCheckResult, type PortState } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconPlug, IconRefresh } from '../../icons'
 import { describeNetError } from './format'

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { TlsCertificateInfo, TlsInspectResult } from '../../../electron/shared/network'
+import type { TlsCertificateInfo, TlsInspectResult } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconAlert, IconCheckCircle, IconLock, IconRefresh, IconXCircle } from '../../icons'
 import { describeNetError, formatDate } from './format'

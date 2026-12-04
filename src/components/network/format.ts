@@ -1,4 +1,4 @@
-import { classifyIp } from '../../../electron/shared/network'
+import { classifyIp } from '../../shared/network'
 import type { Dictionary } from '../../i18n'
 
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']

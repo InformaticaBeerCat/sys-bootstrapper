@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { NeighborsResult, RoutesResult } from '../../../electron/shared/network'
+import type { NeighborsResult, RoutesResult } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconAlert, IconRoute, IconSitemap } from '../../icons'
 import { CopyableValue, RefreshButton } from './widgets'

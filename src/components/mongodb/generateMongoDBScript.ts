@@ -1,4 +1,4 @@
-import type { MongoDBScriptInput } from '../../../electron/shared/databases/mongodb'
+import type { MongoDBScriptInput } from '../../shared/databases/mongodb'
 import type { Dictionary } from '../../i18n'
 import { buildMongoDBUri } from './buildMongoDBUri'
 

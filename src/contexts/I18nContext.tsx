@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { AppConfig, Locale } from '../../electron/shared/config'
+import type { AppConfig, Locale } from '../shared/config'
 import { DICTIONARIES, type Dictionary } from '../i18n'
 
 interface I18nContextValue {

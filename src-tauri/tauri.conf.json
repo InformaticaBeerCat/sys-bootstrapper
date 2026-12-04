@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
-    "beforeDevCommand": "npm run dev:web",
-    "beforeBuildCommand": "npm run build:web"
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
   },
   "app": {
     "windows": [
@@ -26,13 +26,22 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["app", "dmg", "nsis", "deb", "appimage"],
+    "category": "DeveloperTool",
+    "homepage": "https://beercat.cl/sys-bootstrapper",
+    "shortDescription": "Herramienta de escritorio para tareas de sysadmin",
+    "longDescription": "Herramienta de escritorio multiplataforma para tareas de sysadmin.\nIncluye un módulo de red con IPs privadas y públicas, caché ARP, direcciones MAC y prueba de puertos de equipos en la red local, además de configuración de herramientas del sistema.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "linux": {
+      "deb": {
+        "section": "admin"
+      }
+    }
   }
 }

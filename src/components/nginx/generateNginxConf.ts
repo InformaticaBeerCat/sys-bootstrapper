@@ -1,4 +1,4 @@
-import type { NginxServerInput } from '../../../electron/shared/http-servers/nginx'
+import type { NginxServerInput } from '../../shared/http-servers/nginx'
 
 export function generateNginxConf(config: NginxServerInput): string {
   const domains = config.domains

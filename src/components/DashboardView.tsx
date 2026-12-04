@@ -1,4 +1,4 @@
-import type { AppConfig } from '../../electron/shared/config'
+import type { AppConfig } from '../shared/config'
 import { useI18n } from '../contexts/I18nContext'
 import { IconAlert, IconCheckCircle, IconDatabase, IconFolder, IconGlobe, IconServer, IconTable } from '../icons'
 import { ALL_TOOLS, DATABASES, HTTP_SERVERS } from '../data/tools'

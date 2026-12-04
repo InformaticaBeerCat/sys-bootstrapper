@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { NginxServer } from '../../../electron/shared/http-servers/nginx'
+import type { NginxServer } from '../../shared/http-servers/nginx'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { CodeBlock } from '../code/CodeBlock'

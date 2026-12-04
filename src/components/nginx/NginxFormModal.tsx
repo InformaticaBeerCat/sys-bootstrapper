@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { NginxServerInput, NginxSSLMode } from '../../../electron/shared/http-servers/nginx'
+import type { NginxServerInput, NginxSSLMode } from '../../shared/http-servers/nginx'
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import { Modal } from '../modals/Modal'

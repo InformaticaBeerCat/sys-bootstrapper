@@ -11,8 +11,7 @@ import { IconCheck, IconCopy } from '../../icons'
 
 /**
  * Cada vista de código nueva (PostgreSQL, etc.) importa y registra su propio
- * lenguaje Prism acá con una línea — mismo criterio de "una línea por tool"
- * que IPC_CHANNELS en shared/ipcChannels.ts. `caddyfile` no viene con Prism,
+ * lenguaje Prism acá con una línea. `caddyfile` no viene con Prism,
  * así que se define a mano en `./languages/caddyfile`.
  */
 SyntaxHighlighter.registerLanguage('apacheconf', apacheconf)

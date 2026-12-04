@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MongoDBRolePreset, MongoDBScriptInput } from '../../../electron/shared/databases/mongodb'
+import type { MongoDBRolePreset, MongoDBScriptInput } from '../../shared/databases/mongodb'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generateMongoDBPassword } from './generateMongoDBPassword'

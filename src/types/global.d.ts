@@ -1,4 +1,4 @@
-import type { SysBootstrapperApi } from '../../electron/preload/index'
+import type { SysBootstrapperApi } from '../api'
 
 declare global {
   interface Window {

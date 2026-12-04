@@ -1,4 +1,4 @@
-import type { NginxServer } from '../../../electron/shared/http-servers/nginx'
+import type { NginxServer } from '../../shared/http-servers/nginx'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 

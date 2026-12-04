@@ -1,4 +1,4 @@
-import type { IpRangeKind } from '../../../electron/shared/network'
+import type { IpRangeKind } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconCheck, IconCopy, IconRefresh } from '../../icons'
 import { useCopyToClipboard } from './hooks'

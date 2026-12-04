@@ -1,4 +1,4 @@
-import type { PostgreSQLScript } from '../../../electron/shared/databases/postgresql'
+import type { PostgreSQLScript } from '../../shared/databases/postgresql'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 

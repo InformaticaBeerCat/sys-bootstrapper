@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiMysql, SiMysqlHex } from '@icons-pack/react-simple-icons'
-import type { MySQLScript, MySQLScriptInput } from '../../../electron/shared/databases/mysql'
+import type { MySQLScript, MySQLScriptInput } from '../../shared/databases/mysql'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

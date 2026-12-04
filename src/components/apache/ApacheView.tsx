@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiApache, SiApacheHex } from '@icons-pack/react-simple-icons'
-import type { ApacheServer, ApacheServerInput } from '../../../electron/shared/http-servers/apache'
+import type { ApacheServer, ApacheServerInput } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

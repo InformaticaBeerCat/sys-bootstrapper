@@ -1,5 +1,5 @@
 import { Fragment, useState, type ComponentType } from 'react'
-import type { InterfaceKind, NetworkInterfaceInfo } from '../../../electron/shared/network'
+import type { InterfaceKind, NetworkInterfaceInfo } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import {
   IconEthernet,

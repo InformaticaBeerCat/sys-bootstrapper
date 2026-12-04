@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiMongodb, SiMongodbHex } from '@icons-pack/react-simple-icons'
-import type { MongoDBScript, MongoDBScriptInput } from '../../../electron/shared/databases/mongodb'
+import type { MongoDBScript, MongoDBScriptInput } from '../../shared/databases/mongodb'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconLink, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

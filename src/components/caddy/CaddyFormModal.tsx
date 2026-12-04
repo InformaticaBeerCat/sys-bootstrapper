@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { CaddyMode, CaddyServerInput, CaddyTlsMode } from '../../../electron/shared/http-servers/caddy'
+import type { CaddyMode, CaddyServerInput, CaddyTlsMode } from '../../shared/http-servers/caddy'
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import { Modal } from '../modals/Modal'

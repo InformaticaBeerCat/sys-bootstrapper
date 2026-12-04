@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import type { PrivateIpInfo, PublicIpInfo } from '../../../electron/shared/network'
+import type { PrivateIpInfo, PublicIpInfo } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconCheck, IconCopy, IconGlobe, IconNetwork, IconRefresh, IconShield } from '../../icons'
 import { useCopyToClipboard } from './hooks'

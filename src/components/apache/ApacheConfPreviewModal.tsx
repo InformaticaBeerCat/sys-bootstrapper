@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ApacheServer } from '../../../electron/shared/http-servers/apache'
+import type { ApacheServer } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { CodeBlock } from '../code/CodeBlock'

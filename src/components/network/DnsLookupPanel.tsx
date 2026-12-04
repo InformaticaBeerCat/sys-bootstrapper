@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { DNS_QUERY_TYPES, type DnsLookupResult, type DnsQueryType } from '../../../electron/shared/network'
+import { DNS_QUERY_TYPES, type DnsLookupResult, type DnsQueryType } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconMagnifyingGlass, IconRefresh } from '../../icons'
 import { describeNetError } from './format'

@@ -2,7 +2,7 @@
 name = "sys-bootstrapper"
 version = "0.1.0"
 description = "Herramienta de escritorio multiplataforma para tareas de sysadmin"
-authors = ["astronautmarkus"]
+authors = ["astronautmarkus <astronautmarkus@gmail.com>"]  # el .deb lo usa como Maintainer
 license = "MIT"
 edition = "2024"
 rust-version = "1.92"

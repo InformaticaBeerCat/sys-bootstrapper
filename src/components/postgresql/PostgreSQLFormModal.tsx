@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { PostgreSQLPrivilegePreset, PostgreSQLScriptInput } from '../../../electron/shared/databases/postgresql'
+import type { PostgreSQLPrivilegePreset, PostgreSQLScriptInput } from '../../shared/databases/postgresql'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generatePostgreSQLPassword } from './generatePostgreSQLPassword'

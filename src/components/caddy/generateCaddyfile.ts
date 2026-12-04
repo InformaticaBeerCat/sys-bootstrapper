@@ -1,4 +1,4 @@
-import type { CaddyServerInput } from '../../../electron/shared/http-servers/caddy'
+import type { CaddyServerInput } from '../../shared/http-servers/caddy'
 
 /**
  * A diferencia de Apache/Nginx, Caddy no necesita bloques separados por puerto:

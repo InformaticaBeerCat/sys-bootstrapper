@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LOCALES, type AppConfig, type Locale } from '../../electron/shared/config'
+import { LOCALES, type AppConfig, type Locale } from '../shared/config'
 import { IconAlert, IconCheckCircle, IconFolder, IconFolderOpen, IconLanguage, IconTrash } from '../icons'
 import { LOCALE_NAMES } from '../i18n'
 import { ConfirmModal } from './modals/ConfirmModal'

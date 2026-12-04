@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ApacheServerInput, ApacheSSLMode } from '../../../electron/shared/http-servers/apache'
+import type { ApacheServerInput, ApacheSSLMode } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import { Modal } from '../modals/Modal'

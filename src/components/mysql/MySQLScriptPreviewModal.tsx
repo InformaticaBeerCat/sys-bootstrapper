@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MySQLScript } from '../../../electron/shared/databases/mysql'
+import type { MySQLScript } from '../../shared/databases/mysql'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { CodeBlock } from '../code/CodeBlock'

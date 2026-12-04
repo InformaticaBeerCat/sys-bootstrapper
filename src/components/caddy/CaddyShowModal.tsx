@@ -1,4 +1,4 @@
-import type { CaddyServer } from '../../../electron/shared/http-servers/caddy'
+import type { CaddyServer } from '../../shared/http-servers/caddy'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SiCaddy, SiCaddyHex } from '@icons-pack/react-simple-icons'
-import type { CaddyServer, CaddyServerInput } from '../../../electron/shared/http-servers/caddy'
+import type { CaddyServer, CaddyServerInput } from '../../shared/http-servers/caddy'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'

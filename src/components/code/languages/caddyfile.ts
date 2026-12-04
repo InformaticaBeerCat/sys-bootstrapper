@@ -34,6 +34,6 @@ function caddyfile(Prism: any): void {
 }
 
 caddyfile.displayName = 'caddyfile'
-caddyfile.aliases = []
+caddyfile.aliases = [] as string[]
 
 export default caddyfile

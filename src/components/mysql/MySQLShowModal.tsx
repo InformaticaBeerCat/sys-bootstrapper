@@ -1,4 +1,4 @@
-import type { MySQLScript } from '../../../electron/shared/databases/mysql'
+import type { MySQLScript } from '../../shared/databases/mysql'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 
