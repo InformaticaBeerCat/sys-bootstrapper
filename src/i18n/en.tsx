@@ -150,7 +150,7 @@ export const en: Dictionary = {
     geoSource: (source: string) => `ISP and location from ${source}.`,
     geoError: (detail: string) => `Couldn't get ISP or location (${detail}).`,
     dnsAndProxy: 'DNS & proxy',
-    dnsAndProxyHint: 'Resolvers used by the system and the proxy Chromium applies (including PAC/WPAD).',
+    dnsAndProxyHint: 'Resolvers used by the system and the configured proxy (system settings and environment variables; PAC files are not evaluated).',
     dnsServers: 'DNS servers',
     dnsLocal: 'Local',
     dnsLan: 'LAN / router',
@@ -222,13 +222,12 @@ export const en: Dictionary = {
     noPorts: 'No listening ports match.',
 
     dnsLookup: 'DNS lookup',
-    dnsLookupHint: "Resolves a name with the system resolver, Chromium's, or by asking a DNS server directly.",
+    dnsLookupHint: 'Resolves a name with the system resolver or by asking a DNS server directly.',
     domainInput: 'Domain or IP',
     domainPlaceholder: 'e.g. mydomain.com',
     recordType: 'Query type',
     dnsTypeLabels: {
       SYSTEM: 'System (includes /etc/hosts)',
-      CHROMIUM: 'Chromium (Electron resolver)',
       PTR: 'PTR (reverse)'
     },
     dnsServer: 'DNS server',

@@ -39,7 +39,7 @@ fn find(name: &str) -> Result<&'static Tool> {
 }
 
 /// Igual que el `replace(/[^a-zA-Z0-9.-]+/g, '_')` de Electron.
-fn sanitize(name: &str) -> String {
+pub fn sanitize(name: &str) -> String {
     let mut out = String::new();
     for c in name.chars() {
         if c.is_ascii_alphanumeric() || c == '.' || c == '-' {
@@ -178,13 +178,19 @@ fn save_file(app: &AppHandle, tool: &str, params: &FileParams) -> Result<PathBuf
     Ok(path)
 }
 
-// Los errores al guardar vuelven como dato, no como rechazo: el modal los muestra así.
+// Los errores al guardar vuelven como dato, no como rechazo: el frontend los muestra así.
+impl From<Result<PathBuf>> for SaveFileResult {
+    fn from(result: Result<PathBuf>) -> Self {
+        match result {
+            Ok(path) => Self { success: true, file_path: Some(path), error: None },
+            Err(Error(message)) => Self { success: false, file_path: None, error: Some(message) },
+        }
+    }
+}
+
 #[tauri::command]
 pub fn tool_save_file(app: AppHandle, tool: &str, params: FileParams) -> SaveFileResult {
-    match save_file(&app, tool, &params) {
-        Ok(path) => SaveFileResult { success: true, file_path: Some(path), error: None },
-        Err(Error(message)) => SaveFileResult { success: false, file_path: None, error: Some(message) },
-    }
+    save_file(&app, tool, &params).into()
 }
 
 #[tauri::command]

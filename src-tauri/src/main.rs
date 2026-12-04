@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod config;
+mod network;
 mod tools;
 
 use tauri::{Manager, WebviewWindow};
@@ -30,6 +31,13 @@ pub fn now_iso() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
 }
 
+/// reqwest y el inspector TLS usan rustls con ring: aws-lc (el de por defecto, con post-cuántico) necesita NASM
+/// para compilar en Windows. Para inspeccionar certificados y pedir la IP pública, ring alcanza.
+pub fn install_crypto_provider() {
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 // async: el diálogo bloquea hasta que el usuario elige, y un comando sync correría en el hilo principal.
 #[tauri::command]
 async fn dialog_select_directory(window: WebviewWindow) -> Option<String> {
@@ -43,6 +51,7 @@ async fn dialog_select_directory(window: WebviewWindow) -> Option<String> {
 }
 
 fn main() {
+    install_crypto_provider();
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -61,6 +70,18 @@ fn main() {
             tools::tool_save_file,
             tools::tool_file_exists,
             tools::tool_open_dir,
+            network::network_get_private_ip,
+            network::network_get_public_ip,
+            network::network_get_overview,
+            network::network_get_public_ip_details,
+            network::network_get_routes,
+            network::network_get_neighbors,
+            network::network_get_listening_ports,
+            network::network_dns_lookup,
+            network::network_check_ports,
+            network::network_inspect_tls,
+            network::network_get_report,
+            network::network_save_report,
         ])
         .setup(|app| {
             // Electron usaba zoomFactor 1.1 y la UI quedó maquetada a ese tamaño.

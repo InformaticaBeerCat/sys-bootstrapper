@@ -157,7 +157,7 @@ export const es = {
     geoSource: (source: string) => `ISP y ubicación según ${source}.`,
     geoError: (detail: string) => `No se pudo obtener ISP ni ubicación (${detail}).`,
     dnsAndProxy: 'DNS y proxy',
-    dnsAndProxyHint: 'Resolvers que usa el sistema y proxy que aplica Chromium (incluye PAC/WPAD).',
+    dnsAndProxyHint: 'Resolvers que usa el sistema y proxy configurado (ajustes del sistema y variables de entorno; los PAC no se evalúan).',
     dnsServers: 'Servidores DNS',
     dnsLocal: 'Local',
     dnsLan: 'LAN / router',
@@ -230,14 +230,13 @@ export const es = {
     noPorts: 'No hay puertos en escucha que coincidan.',
 
     dnsLookup: 'Consulta DNS',
-    dnsLookupHint: 'Resuelve un nombre con el resolver del sistema, el de Chromium o preguntando directo a un servidor DNS.',
+    dnsLookupHint: 'Resuelve un nombre con el resolver del sistema o preguntando directo a un servidor DNS.',
     domainInput: 'Dominio o IP',
     domainPlaceholder: 'Ej: midominio.com',
     recordType: 'Tipo de consulta',
     /** Solo los tipos que no se explican solos; el resto se muestra tal cual (A, MX, TXT...). */
     dnsTypeLabels: {
       SYSTEM: 'Sistema (incluye /etc/hosts)',
-      CHROMIUM: 'Chromium (resolver de Electron)',
       PTR: 'PTR (inverso)'
     },
     dnsServer: 'Servidor DNS',

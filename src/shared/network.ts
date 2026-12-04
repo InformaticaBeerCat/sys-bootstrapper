@@ -65,7 +65,7 @@ export interface GatewayInfo {
 }
 
 export interface ProxyInfo {
-  /** Regla que resuelve Chromium para una URL externa: "DIRECT" o "PROXY host:puerto; ...". */
+  /** "DIRECT", "PROXY host:puerto", "SOCKS5 host:puerto" o "PAC <url>" (el PAC no se evalúa). */
   rule: string | null
   direct: boolean
   /** Variables HTTP_PROXY/HTTPS_PROXY/ALL_PROXY/NO_PROXY presentes (con la contraseña enmascarada). */
@@ -76,7 +76,7 @@ export interface ProxyInfo {
 export interface NetworkOverview {
   hostname: string
   platform: string
-  /** net.isOnline() de Electron. */
+  /** true si hay una ruta por defecto con gateway. */
   online: boolean
   interfaces: NetworkInterfaceInfo[]
   gateway: GatewayInfo
@@ -165,14 +165,14 @@ export interface ListeningPortsResult {
 
 // ---------- Diagnóstico ----------
 
-/** SYSTEM = getaddrinfo (respeta /etc/hosts); CHROMIUM = resolver de Electron; el resto son consultas DNS directas. */
-export const DNS_QUERY_TYPES = ['SYSTEM', 'CHROMIUM', 'A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SOA', 'SRV', 'CAA', 'PTR'] as const
+/** SYSTEM = getaddrinfo (respeta /etc/hosts); el resto son consultas DNS directas. */
+export const DNS_QUERY_TYPES = ['SYSTEM', 'A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SOA', 'SRV', 'CAA', 'PTR'] as const
 export type DnsQueryType = (typeof DNS_QUERY_TYPES)[number]
 
 export interface DnsLookupParams {
   hostname: string
   type: DnsQueryType
-  /** IP del servidor DNS a consultar; null = los del sistema. Se ignora en SYSTEM y CHROMIUM. */
+  /** IP del servidor DNS a consultar; null = los del sistema. Se ignora en SYSTEM. */
   server: string | null
 }
 

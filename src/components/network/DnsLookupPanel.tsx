@@ -23,8 +23,8 @@ export function DnsLookupPanel() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<DnsLookupResult | null>(null)
 
-  // SYSTEM y CHROMIUM usan sus propios resolvers; elegir servidor no aplica.
-  const usesServer = type !== 'SYSTEM' && type !== 'CHROMIUM'
+  // SYSTEM usa el resolver del SO (getaddrinfo); elegir servidor no aplica.
+  const usesServer = type !== 'SYSTEM'
   const typeLabels = t.networkView.dnsTypeLabels as Partial<Record<DnsQueryType, string>>
 
   async function handleSubmit(event: FormEvent) {
