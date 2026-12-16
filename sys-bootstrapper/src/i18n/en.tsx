@@ -322,6 +322,11 @@ export const en: Dictionary = {
     removeDirectoryTitle: 'Remove working directory',
     removeDirectoryMessage:
       'This only clears the reference stored in the configuration; the folder and its contents on disk are left untouched. Continue?',
+    appearance: 'Appearance',
+    appearanceHint: 'Interface theme. “System” follows the light or dark mode of the operating system.',
+    appearanceOptions: { light: 'Light', dark: 'Dark', system: 'System' },
+    switchToLight: 'Switch to light theme',
+    switchToDark: 'Switch to dark theme',
     language: 'Language',
     languageHint: 'Applies to the interface and to comments in generated scripts.',
     languageSaveError: "Couldn't save the language.",

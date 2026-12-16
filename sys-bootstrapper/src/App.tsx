@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Sidebar, type ViewId } from './components/Sidebar'
+import { TopBar } from './components/TopBar'
+import { StatusBar } from './components/StatusBar'
 import { DashboardView } from './components/DashboardView'
 import { SettingsView } from './components/SettingsView'
 import { AboutView } from './components/AboutView'
@@ -145,8 +147,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Sidebar active={view} onNavigate={handleNavigate} />
-      <main className="content">{renderView(view, data, readyView === view, handleNavigate)}</main>
+      <TopBar active={view} onNavigate={handleNavigate} />
+      <div className="app-body">
+        <Sidebar active={view} onNavigate={handleNavigate} />
+        <main className="content">{renderView(view, data, readyView === view, handleNavigate)}</main>
+      </div>
+      <StatusBar />
       <TooltipLayer />
     </div>
   )

@@ -333,6 +333,11 @@ export const es = {
     removeDirectoryTitle: 'Quitar directorio de trabajo',
     removeDirectoryMessage:
       'Esto solo borra la referencia guardada en la configuración; la carpeta y su contenido en disco no se tocan. ¿Continuar?',
+    appearance: 'Apariencia',
+    appearanceHint: 'Tema de la interfaz. «Sistema» sigue el modo claro u oscuro del sistema operativo.',
+    appearanceOptions: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
+    switchToLight: 'Cambiar a tema claro',
+    switchToDark: 'Cambiar a tema oscuro',
     language: 'Idioma',
     languageHint: 'Se aplica a la interfaz y a los comentarios de los scripts generados.',
     languageSaveError: 'No se pudo guardar el idioma.',

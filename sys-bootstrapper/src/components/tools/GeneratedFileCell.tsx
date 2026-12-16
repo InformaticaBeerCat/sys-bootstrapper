@@ -30,7 +30,7 @@ export function GeneratedFileCell({ status, revealFile }: GeneratedFileCellProps
   const { t, locale } = useI18n()
   const { showToast } = useToast()
 
-  if (!status) return <Skeleton width={90} height={18} radius={10} variant="block" />
+  if (!status) return <Skeleton width={90} height={18} variant="block" />
 
   const tooltip = [
     t.generatedFile.hint[status.status],

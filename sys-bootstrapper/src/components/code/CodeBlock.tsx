@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { oneLight, vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import apacheconf from 'react-syntax-highlighter/dist/esm/languages/prism/apacheconf'
 import mongodb from 'react-syntax-highlighter/dist/esm/languages/prism/mongodb'
 import nginx from 'react-syntax-highlighter/dist/esm/languages/prism/nginx'
 import sql from 'react-syntax-highlighter/dist/esm/languages/prism/sql'
 import caddyfile from './languages/caddyfile'
 import { useI18n } from '../../contexts/I18nContext'
+import { useAppearance } from '../../hooks/useAppearance'
 import { IconCheck, IconCopy } from '../../icons'
 
 /**
@@ -28,6 +29,7 @@ interface CodeBlockProps {
 export function CodeBlock({ code, language }: CodeBlockProps) {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
+  const { resolvedAppearance } = useAppearance()
 
   async function handleCopy() {
     try {
@@ -47,7 +49,7 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
       </button>
       <SyntaxHighlighter
         language={language}
-        style={vscDarkPlus}
+        style={resolvedAppearance === 'dark' ? vscDarkPlus : oneLight}
         customStyle={{
           margin: 0,
           padding: '14px',

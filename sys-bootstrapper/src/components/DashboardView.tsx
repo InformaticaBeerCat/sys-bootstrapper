@@ -1,6 +1,6 @@
 import type { AppConfig } from '../shared/config'
 import { useI18n } from '../contexts/I18nContext'
-import { IconAlert, IconCheckCircle, IconDatabase, IconFolder, IconGlobe, IconServer, IconTable } from '../icons'
+import { IconAlert, IconCheckCircle, IconDatabase, IconFolder, IconGlobe, IconTable } from '../icons'
 import { ALL_TOOLS, DATABASES, HTTP_SERVERS } from '../data/tools'
 import { NetworkStatusCards } from './network/NetworkStatusCards'
 import type { ViewId } from './Sidebar'
@@ -22,8 +22,6 @@ export function DashboardView({ config, onNavigate }: DashboardViewProps) {
   return (
     <div className="view view-wide">
       <div className="dash-welcome">
-        <IconServer className="dash-welcome-watermark" />
-
         <div className="dash-welcome-top">
           <div className="dash-welcome-info">
             <img className="dash-welcome-mascot" src={logo} alt="BeerCat" />

@@ -119,7 +119,7 @@ export function DnsLookupPanel() {
       {loading ? (
         <SkeletonRegion label={t.common.loading}>
           <div className="net-result-meta">
-            <Skeleton variant="block" width={110} height={20} radius={10} />
+            <Skeleton variant="block" width={110} height={20} />
             <Skeleton width={180} />
           </div>
           <SkeletonText lines={3} lastWidth="45%" gap={10} />

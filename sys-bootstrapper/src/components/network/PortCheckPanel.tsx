@@ -83,7 +83,7 @@ export function PortCheckPanel() {
       {loading ? (
         <SkeletonRegion label={t.common.loading}>
           <div className="net-result-meta">
-            <Skeleton variant="block" width={120} height={20} radius={10} />
+            <Skeleton variant="block" width={120} height={20} />
           </div>
           <div className="table-wrap net-result-table">
             <table>

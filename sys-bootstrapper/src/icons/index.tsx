@@ -5,11 +5,13 @@ import {
   faArrowsRotate,
   faCheck,
   faChevronDown,
+  faChevronRight,
   faCircleCheck,
   faCircleInfo,
   faCircleXmark,
   faCopy,
   faDatabase,
+  faDesktop,
   faEthernet,
   faEye,
   faFileExport,
@@ -23,6 +25,7 @@ import {
   faLink,
   faLock,
   faMagnifyingGlass,
+  faMoon,
   faNetworkWired,
   faPenToSquare,
   faPlug,
@@ -33,6 +36,7 @@ import {
   faShieldHalved,
   faSignal,
   faSitemap,
+  faSun,
   faStethoscope,
   faTable,
   faTrash,
@@ -194,4 +198,20 @@ export function IconArrowRight(props: IconProps) {
 
 export function IconArrowLeft(props: IconProps) {
   return <FontAwesomeIcon icon={faArrowLeft} {...props} />
+}
+
+export function IconSun(props: IconProps) {
+  return <FontAwesomeIcon icon={faSun} {...props} />
+}
+
+export function IconMoon(props: IconProps) {
+  return <FontAwesomeIcon icon={faMoon} {...props} />
+}
+
+export function IconDesktop(props: IconProps) {
+  return <FontAwesomeIcon icon={faDesktop} {...props} />
+}
+
+export function IconChevronRight(props: IconProps) {
+  return <FontAwesomeIcon icon={faChevronRight} {...props} />
 }

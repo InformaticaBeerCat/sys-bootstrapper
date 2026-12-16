@@ -3,7 +3,6 @@ import { useI18n } from '../contexts/I18nContext'
 import { IconDashboard, IconInfo, IconNetwork, IconSettings } from '../icons'
 import { DATABASES, HTTP_SERVERS } from '../data/tools'
 import type { Dictionary } from '../i18n'
-import logo from '../assets/beercat.png'
 
 export type ViewId =
   | 'dashboard'
@@ -29,7 +28,7 @@ interface NavGroup {
   items: NavEntry[]
 }
 
-function buildNavGroups(t: Dictionary): NavGroup[] {
+export function buildNavGroups(t: Dictionary): NavGroup[] {
   return [
     {
       key: 'inicio',
@@ -79,23 +78,16 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
 
   return (
     <aside className="sidebar">
-      <div className="brand">
-        <img className="brand-mark" src={logo} alt="BeerCat" />
-        <div className="brand-text">
-          <span className="brand-title">SYS-BOOTSTRAPPER</span>
-          <span className="brand-subtitle">sysadmin toolkit</span>
-        </div>
-      </div>
-
       <nav className="nav">
         {buildNavGroups(t).map((group) => (
-          <div key={group.key}>
+          <div key={group.key} className="nav-group">
             {group.label && <div className="nav-section">{group.label}</div>}
             {group.items.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 className={`nav-item${active === item.id ? ' active' : ''}`}
+                aria-current={active === item.id ? 'page' : undefined}
                 onClick={() => onNavigate(item.id)}
               >
                 {item.icon}
@@ -105,8 +97,6 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
           </div>
         ))}
       </nav>
-
-      <div className="sidebar-footer">v0.1.0</div>
     </aside>
   )
 }

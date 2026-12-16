@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { LOCALES, type AppConfig, type Locale } from '../shared/config'
-import { IconAlert, IconCheckCircle, IconFolder, IconFolderOpen, IconLanguage, IconTrash } from '../icons'
+import { IconAlert, IconCheckCircle, IconDesktop, IconFolder, IconFolderOpen, IconLanguage, IconMoon, IconSun, IconTrash } from '../icons'
+import { APPEARANCES, useAppearance, type Appearance } from '../hooks/useAppearance'
 import { LOCALE_NAMES } from '../i18n'
 import { ConfirmModal } from './modals/ConfirmModal'
 import { useI18n } from '../contexts/I18nContext'
@@ -8,6 +9,12 @@ import { useToast } from '../contexts/ToastContext'
 import { Select } from './ui/Select'
 import { formatDateTime } from '../i18n/format'
 import { BreakableText } from './ui/BreakableText'
+
+const APPEARANCE_ICONS: Record<Appearance, JSX.Element> = {
+  light: <IconSun />,
+  dark: <IconMoon />,
+  system: <IconDesktop />
+}
 
 interface SettingsViewProps {
   config: AppConfig | null
@@ -18,6 +25,7 @@ interface SettingsViewProps {
 export function SettingsView({ config: initialConfig, configPath, defaultWorkingDirectory }: SettingsViewProps) {
   const { showToast } = useToast()
   const { t, locale, setLocale } = useI18n()
+  const { appearance, setAppearance } = useAppearance()
   const [config, setConfig] = useState<AppConfig | null>(initialConfig)
   const [saving, setSaving] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)
@@ -126,6 +134,30 @@ export function SettingsView({ config: initialConfig, configPath, defaultWorking
             )}
           </>
         )}
+      </div>
+
+      <div className="panel">
+        <h2 className="panel-title">
+          <IconSun />
+          {t.settings.appearance}
+        </h2>
+        <p className="panel-hint">{t.settings.appearanceHint}</p>
+
+        <div className="segmented" role="radiogroup" aria-label={t.settings.appearance}>
+          {APPEARANCES.map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={appearance === option}
+              className={appearance === option ? 'active' : undefined}
+              onClick={() => setAppearance(option)}
+            >
+              {APPEARANCE_ICONS[option]}
+              {t.settings.appearanceOptions[option]}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="panel">

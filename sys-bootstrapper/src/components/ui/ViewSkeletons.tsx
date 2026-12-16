@@ -61,7 +61,7 @@ function ToolViewSkeleton({ toolId }: { toolId: string }) {
               {meta.panel(t)}
             </h2>
             <div className="comp-row">
-              <Skeleton variant="block" width={70} height={22} radius={11} />
+              <Skeleton variant="block" width={70} height={22} />
               <Skeleton variant="block" width={120} height={28} />
               <Skeleton variant="block" width={70} height={28} />
             </div>

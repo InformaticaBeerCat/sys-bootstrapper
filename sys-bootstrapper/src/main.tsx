@@ -5,10 +5,14 @@ import App from './App'
 import { I18nProvider } from './contexts/I18nContext'
 import { ToastProvider } from './contexts/ToastContext'
 import { resolveLocale } from './i18n'
+import { initAppearance } from './hooks/useAppearance'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './styles/theme.css'
 import './styles/app.css'
+
+// El tema se aplica antes de todo para no pintar un instante con el equivocado.
+initAppearance()
 
 // El menú del clic derecho lo pone cada motor (WebKitGTK ofrece "Atrás" y
 // "Recargar", macOS y Windows otros), así que se desactiva salvo en campos de

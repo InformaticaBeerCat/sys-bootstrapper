@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useI18n } from '../../contexts/I18nContext'
 
-const CLOSE_ANIMATION_MS = 200
+const CLOSE_ANIMATION_MS = 120
 
 interface ModalProps {
   title: string
