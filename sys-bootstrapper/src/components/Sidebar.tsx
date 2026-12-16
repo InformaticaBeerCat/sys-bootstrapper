@@ -3,7 +3,7 @@ import { useI18n } from '../contexts/I18nContext'
 import { IconDashboard, IconInfo, IconNetwork, IconSettings } from '../icons'
 import { DATABASES, HTTP_SERVERS } from '../data/tools'
 import type { Dictionary } from '../i18n'
-import logo from '../assets/logo.png'
+import logo from '../assets/beercat.png'
 
 export type ViewId =
   | 'dashboard'

@@ -4,7 +4,7 @@ import { IconAlert, IconCheckCircle, IconDatabase, IconFolder, IconGlobe, IconSe
 import { ALL_TOOLS, DATABASES, HTTP_SERVERS } from '../data/tools'
 import { NetworkStatusCards } from './network/NetworkStatusCards'
 import type { ViewId } from './Sidebar'
-import logo from '../assets/logo.png'
+import logo from '../assets/beercat.png'
 import { Skeleton } from './ui/Skeleton'
 import { BreakableText } from './ui/BreakableText'
 

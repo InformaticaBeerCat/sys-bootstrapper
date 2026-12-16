@@ -26,16 +26,22 @@
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  padding: 3px;
-  border-radius: 50%;
-  object-fit: contain;
+/* El logo del gato ya trae su círculo rojo y su borde (assets/beercat.png,
+   recortado al contenido): se muestra tal cual, sin fondo, anillo ni sombra. */
+.brand-mark,
+.dash-welcome-mascot,
+.about-logo {
+  display: block;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 3px 8px rgba(0, 0, 0, 0.4);
+  object-fit: contain;
   pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
 }
 
 .brand-text {
@@ -213,13 +219,8 @@
 }
 
 .about-logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: contain;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1), var(--shadow-sm);
+  width: 64px;
+  height: 64px;
 }
 
 .about-category {
@@ -330,15 +331,8 @@
 }
 
 .dash-welcome-mascot {
-  width: 54px;
-  height: 54px;
-  padding: 4px;
-  border-radius: 50%;
-  object-fit: contain;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.4);
-  pointer-events: none;
+  width: 72px;
+  height: 72px;
 }
 
 .dash-welcome h2 {

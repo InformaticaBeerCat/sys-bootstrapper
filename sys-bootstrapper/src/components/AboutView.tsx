@@ -1,4 +1,4 @@
-import logo from '../assets/logo.png'
+import logo from '../assets/beercat.png'
 import { useI18n } from '../contexts/I18nContext'
 import { DATABASES, HTTP_SERVERS } from '../data/tools'
 import { IconDatabase, IconGlobe, IconInfo } from '../icons'
