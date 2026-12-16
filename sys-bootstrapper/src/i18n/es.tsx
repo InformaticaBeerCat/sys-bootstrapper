@@ -9,6 +9,7 @@ export const es = {
   common: {
     cancel: 'Cancelar',
     loading: 'Cargando…',
+    more: (count: number) => `+${count}`,
     loadViewError: 'No se pudieron cargar los datos de esta sección.',
     confirm: 'Confirmar',
     close: 'Cerrar',
@@ -353,6 +354,26 @@ export const es = {
   },
 
   /** Textos compartidos por los modales de previsualización y guardado de archivos. */
+  generatedFile: {
+    column: 'Archivo',
+    status: {
+      none: 'Sin generar',
+      current: 'Generado',
+      outdated: 'Desactualizado',
+      missing: 'No encontrado'
+    },
+    hint: {
+      none: 'Todavía no se ha generado un archivo para este registro.',
+      current: 'El archivo coincide con el registro.',
+      outdated: 'El archivo en disco no coincide con lo que se generaría ahora: cambió el registro o se editó a mano. Vuelve a generarlo.',
+      missing: 'El archivo ya no está en la ruta donde se guardó.'
+    },
+    savedAt: (date: string) => `Guardado el ${date}`,
+    reveal: 'Mostrar en la carpeta',
+    copyPath: 'Copiar ruta',
+    pathCopied: 'Ruta copiada al portapapeles',
+    revealError: (detail: string) => `No se pudo abrir la carpeta: ${detail}`
+  },
   saveFile: {
     whereToSave: '¿Dónde guardar?',
     saveIn: 'Guardar en',

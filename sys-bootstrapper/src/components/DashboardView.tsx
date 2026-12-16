@@ -6,6 +6,7 @@ import { NetworkStatusCards } from './network/NetworkStatusCards'
 import type { ViewId } from './Sidebar'
 import logo from '../assets/logo.png'
 import { Skeleton } from './ui/Skeleton'
+import { BreakableText } from './ui/BreakableText'
 
 interface DashboardViewProps {
   /** undefined mientras se lee la configuración por primera vez. */
@@ -105,7 +106,9 @@ export function DashboardView({ config, onNavigate }: DashboardViewProps) {
           ) : (
             <>
               <div className="card-value">{ready ? t.dashboard.ready : t.dashboard.pending}</div>
-              <div className="card-hint">{ready ? config?.workingDirectory : t.dashboard.setUpToStart}</div>
+              <div className="card-hint">
+                {ready ? <BreakableText text={config?.workingDirectory ?? ''} /> : t.dashboard.setUpToStart}
+              </div>
             </>
           )}
         </div>

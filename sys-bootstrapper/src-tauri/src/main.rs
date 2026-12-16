@@ -70,6 +70,8 @@ fn main() {
             tools::tool_save_file,
             tools::tool_file_exists,
             tools::tool_open_dir,
+            tools::tool_files_status,
+            tools::tool_reveal_file,
             network::network_get_private_ip,
             network::network_get_public_ip,
             network::network_get_overview,

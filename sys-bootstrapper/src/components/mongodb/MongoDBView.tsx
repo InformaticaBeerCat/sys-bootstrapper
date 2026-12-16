@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { SiMongodb, SiMongodbHex } from '@icons-pack/react-simple-icons'
 import type { MongoDBScript, MongoDBScriptInput } from '../../shared/databases/mongodb'
 import { useI18n } from '../../contexts/I18nContext'
@@ -9,6 +9,10 @@ import { MongoDBFormModal } from './MongoDBFormModal'
 import { MongoDBScriptPreviewModal } from './MongoDBScriptPreviewModal'
 import { MongoDBShowModal } from './MongoDBShowModal'
 import { MongoDBUriModal } from './MongoDBUriModal'
+import { generateMongoDBScript } from './generateMongoDBScript'
+import { GeneratedFileCell } from '../tools/GeneratedFileCell'
+import { ListCell } from '../tools/ListCell'
+import { useGeneratedFiles } from '../tools/useGeneratedFiles'
 
 type FormState = { mode: 'create' } | { mode: 'edit'; script: MongoDBScript }
 
@@ -20,6 +24,9 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
   const { showToast } = useToast()
   const { t } = useI18n()
   const [scripts, setScripts] = useState<MongoDBScript[]>(initialScripts)
+  // Lo que generaría hoy cada registro, para comparar con el archivo guardado.
+  const generate = useCallback((item: MongoDBScript) => generateMongoDBScript(item, t.mongodb.script), [t])
+  const { statuses } = useGeneratedFiles(window.sysBootstrapper.mongodb, scripts, generate)
   const [formState, setFormState] = useState<FormState | null>(null)
   const [showScript, setShowScript] = useState<MongoDBScript | null>(null)
   const [sqlScript, setSqlScript] = useState<MongoDBScript | null>(null)
@@ -60,8 +67,12 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
     await window.sysBootstrapper.mongodb.openScriptsDir()
   }
 
+  async function handleFileSaved() {
+    setScripts(await window.sysBootstrapper.mongodb.getAll())
+  }
+
   return (
-    <div className="view view-wide">
+    <div className="view view-wide view-fluid">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiMongodbHex}22`, boxShadow: `inset 0 0 0 1px ${SiMongodbHex}55` }}>
           <SiMongodb size={30} color={SiMongodbHex} title="" aria-hidden />
@@ -102,13 +113,14 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
                   <th>Roles</th>
                   <th>Preset</th>
                   <th>bindIp</th>
-                  <th>{t.common.actions}</th>
+                  <th>{t.generatedFile.column}</th>
+                  <th className="col-actions">{t.common.actions}</th>
                 </tr>
               </thead>
               <tbody>
                 {scripts.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="table-empty">
+                    <td colSpan={8} className="table-empty">
                       {t.database.empty}
                     </td>
                   </tr>
@@ -118,36 +130,61 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
                       <td>{script.dbName}</td>
                       <td>{script.userName}</td>
                       <td>{script.authDb}</td>
-                      <td>{script.roles}</td>
+                      <td>
+                        <ListCell value={script.roles} />
+                      </td>
                       <td>{t.database.presets[script.preset]}</td>
                       <td>{script.bindIp}</td>
                       <td>
+                        <GeneratedFileCell
+                          status={statuses[script.id]}
+                          revealFile={window.sysBootstrapper.mongodb.revealFile}
+                        />
+                      </td>
+                      <td className="col-actions">
                         <div className="row-actions">
-                          <button type="button" className="btn btn-xs" onClick={() => setShowScript(script)}>
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-icon"
+                            onClick={() => setShowScript(script)}
+                            aria-label={t.common.view}
+                            data-tooltip={t.common.view}
+                          >
                             <IconEye />
-                            {t.common.view}
                           </button>
                           <button
                             type="button"
-                            className="btn btn-warning btn-xs"
+                            className="btn btn-warning btn-xs btn-icon"
                             onClick={() => setFormState({ mode: 'edit', script })}
+                            aria-label={t.common.edit}
+                            data-tooltip={t.common.edit}
                           >
                             <IconEdit />
-                            {t.common.edit}
-                          </button>
-                          <button type="button" className="btn btn-xs" onClick={() => setSqlScript(script)}>
-                            <IconTools />
-                            {t.common.generate('.js')}
-                          </button>
-                          <button type="button" className="btn btn-xs" onClick={() => setUriScript(script)}>
-                            <IconLink />
-                            {t.common.generate('URI')}
                           </button>
                           <button
                             type="button"
-                            className="btn btn-danger btn-xs"
+                            className="btn btn-xs btn-icon"
+                            onClick={() => setSqlScript(script)}
+                            aria-label={t.common.generate('.js')}
+                            data-tooltip={t.common.generate('.js')}
+                          >
+                            <IconTools />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-icon"
+                            onClick={() => setUriScript(script)}
+                            aria-label={t.common.generate('URI')}
+                            data-tooltip={t.common.generate('URI')}
+                          >
+                            <IconLink />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-xs btn-icon"
                             onClick={() => setDeleteTarget(script)}
                             aria-label={t.database.deleteTitle}
+                            data-tooltip={t.database.deleteTitle}
                           >
                             <IconTrash />
                           </button>
@@ -173,7 +210,9 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
 
       {showScript && <MongoDBShowModal script={showScript} onClose={() => setShowScript(null)} />}
 
-      {sqlScript && <MongoDBScriptPreviewModal script={sqlScript} onClose={() => setSqlScript(null)} />}
+      {sqlScript && (
+        <MongoDBScriptPreviewModal script={sqlScript} onClose={() => setSqlScript(null)} onSaved={handleFileSaved} />
+      )}
 
       {uriScript && <MongoDBUriModal script={uriScript} onClose={() => setUriScript(null)} />}
 

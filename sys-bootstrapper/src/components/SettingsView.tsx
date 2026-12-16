@@ -7,6 +7,7 @@ import { useI18n } from '../contexts/I18nContext'
 import { useToast } from '../contexts/ToastContext'
 import { Select } from './ui/Select'
 import { formatDateTime } from '../i18n/format'
+import { BreakableText } from './ui/BreakableText'
 
 interface SettingsViewProps {
   config: AppConfig | null
@@ -117,7 +118,11 @@ export function SettingsView({ config: initialConfig, configPath, defaultWorking
               {t.settings.directoryMissing}
             </div>
             {defaultWorkingDirectory && (
-              <p className="panel-hint">{t.settings.defaultDirectory(<code>{defaultWorkingDirectory}</code>)}</p>
+              <p className="panel-hint">{t.settings.defaultDirectory(
+                  <code>
+                    <BreakableText text={defaultWorkingDirectory} />
+                  </code>
+                )}</p>
             )}
           </>
         )}
@@ -146,7 +151,9 @@ export function SettingsView({ config: initialConfig, configPath, defaultWorking
         <p className="panel-hint">{t.settings.configFileHint}</p>
         <div className="meta-list">
           <div>
-            {t.settings.path} <code>{configPath || '…'}</code>
+            {t.settings.path} <code>
+              <BreakableText text={configPath || '…'} />
+            </code>
           </div>
           <div>
             {t.settings.lastUpdated}{' '}

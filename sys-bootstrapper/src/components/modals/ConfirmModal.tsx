@@ -1,5 +1,6 @@
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from './Modal'
+import { BreakableText } from '../ui/BreakableText'
 
 interface ConfirmModalProps {
   title: string
@@ -28,7 +29,9 @@ export function ConfirmModal({ title, message, confirmLabel, cancelLabel, onConf
         </>
       )}
     >
-      <p className="modal-message">{message}</p>
+      <p className="modal-message">
+        <BreakableText text={message} />
+      </p>
     </Modal>
   )
 }

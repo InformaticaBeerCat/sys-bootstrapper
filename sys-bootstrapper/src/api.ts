@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core'
 import type { AppConfig, Locale } from './shared/config'
+import type { GeneratedFileStatus } from './shared/generated-file'
 import type * as MongoDB from './shared/databases/mongodb'
 import type * as MySQL from './shared/databases/mysql'
 import type * as PostgreSQL from './shared/databases/postgresql'
@@ -26,8 +27,13 @@ function toolApi<Item, Input, Params>(tool: string) {
     removeAt: (id: string) => invoke<Item[]>('tool_remove', { tool, id }),
     getDefaultSaveDir: () => invoke<string>('tool_get_default_save_dir', { tool }),
     fileExists: (params: Params) => invoke<boolean>('tool_file_exists', { tool, params }),
-    saveFile: (params: Params & { content: string }) => invoke<SaveFileResult>('tool_save_file', { tool, params }),
-    openDir: () => invoke<void>('tool_open_dir', { tool })
+    saveFile: (params: Params & { content: string; id?: string }) => invoke<SaveFileResult>('tool_save_file', { tool, params }),
+    openDir: () => invoke<void>('tool_open_dir', { tool }),
+    /** Estado del último archivo generado de cada registro; `content` es lo que se generaría hoy. */
+    filesStatus: (queries: Array<{ id: string; content: string }>) =>
+      invoke<GeneratedFileStatus[]>('tool_files_status', { tool, queries }),
+    /** Muestra en el gestor de archivos el último archivo generado del registro. */
+    revealFile: (id: string) => invoke<void>('tool_reveal_file', { tool, id })
   }
 }
 

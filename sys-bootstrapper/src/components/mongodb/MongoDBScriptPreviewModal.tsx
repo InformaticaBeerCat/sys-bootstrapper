@@ -6,22 +6,26 @@ import { CodeBlock } from '../code/CodeBlock'
 import { ConfirmModal } from '../modals/ConfirmModal'
 import { Modal } from '../modals/Modal'
 import { generateMongoDBScript } from './generateMongoDBScript'
+import { BreakableText } from '../ui/BreakableText'
 
 interface MongoDBScriptPreviewModalProps {
   script: MongoDBScript
   onClose: () => void
+  /** Se llama al guardar, para que la vista actualice el estado del archivo. */
+  onSaved?: () => void
 }
 
-export function MongoDBScriptPreviewModal({ script, onClose }: MongoDBScriptPreviewModalProps) {
+export function MongoDBScriptPreviewModal({ script, onClose, onSaved }: MongoDBScriptPreviewModalProps) {
   const { showToast } = useToast()
   const { t } = useI18n()
   const content = generateMongoDBScript(script, t.mongodb.script)
   const dbName = script.dbName || 'mongodb'
 
-  const [filename, setFilename] = useState(`${dbName}.js`)
-  const [saveOption, setSaveOption] = useState<'default' | 'custom'>('default')
+  const [filename, setFilename] = useState(script.generated?.filename ?? `${dbName}.js`)
+  // Si ya se generó antes, se propone el mismo lugar para sobrescribirlo.
+  const [saveOption, setSaveOption] = useState<'default' | 'custom'>(script.generated?.saveDir ? 'custom' : 'default')
   const [defaultSaveDir, setDefaultSaveDir] = useState('')
-  const [customPath, setCustomPath] = useState<string | null>(null)
+  const [customPath, setCustomPath] = useState<string | null>(script.generated?.saveDir ?? null)
   const [saving, setSaving] = useState(false)
   const [pendingOverwritePath, setPendingOverwritePath] = useState<string | null>(null)
 
@@ -39,6 +43,7 @@ export function MongoDBScriptPreviewModal({ script, onClose }: MongoDBScriptPrev
     try {
       const saveDir = saveOption === 'default' ? null : customPath
       const result = await window.sysBootstrapper.mongodb.saveScriptFile({
+        id: script.id,
         filename,
         content,
         saveDir,
@@ -46,6 +51,7 @@ export function MongoDBScriptPreviewModal({ script, onClose }: MongoDBScriptPrev
       })
       if (result.success) {
         showToast(t.saveFile.saved(result.filePath ?? ''), 'success')
+        onSaved?.()
         onClose()
       } else {
         showToast(t.saveFile.saveError(result.error ?? ''), 'danger')
@@ -93,7 +99,10 @@ export function MongoDBScriptPreviewModal({ script, onClose }: MongoDBScriptPrev
           <label className="form-label">{t.saveFile.whereToSave}</label>
           <label className="radio-row">
             <input type="radio" checked={saveOption === 'default'} onChange={() => setSaveOption('default')} />
-            {t.saveFile.saveIn} <code>{defaultSaveDir}</code>
+            {t.saveFile.saveIn}{' '}
+            <code>
+              <BreakableText text={defaultSaveDir} />
+            </code>
           </label>
           <label className="radio-row">
             <input type="radio" checked={saveOption === 'custom'} onChange={() => setSaveOption('custom')} />
@@ -106,7 +115,9 @@ export function MongoDBScriptPreviewModal({ script, onClose }: MongoDBScriptPrev
             <button type="button" className="btn btn-sm" onClick={handleChooseCustomPath}>
               {t.saveFile.chooseTargetFolder}
             </button>
-            <span className="text-xs text-muted">{customPath || t.saveFile.noFolderSelected}</span>
+            <span className="text-xs text-muted path-text">
+              {customPath ? <BreakableText text={customPath} /> : t.saveFile.noFolderSelected}
+            </span>
           </div>
         )}
 

@@ -97,6 +97,21 @@ samp {
   font-family: var(--font-mono);
 }
 
+/* Textos que pueden llevar rutas largas: si un tramo no cabe, se corta en
+   cualquier punto en vez de salirse de su caja (ver ui/BreakableText.tsx). */
+code,
+.toast-message,
+.modal-message,
+.card-hint,
+.panel-hint,
+.path-text {
+  overflow-wrap: anywhere;
+}
+
+.path-text {
+  min-width: 0;
+}
+
 /* Sin decoraciones de WebKit en los campos de búsqueda (la "x" y el borde
    redondeado de macOS). */
 input[type='search'] {

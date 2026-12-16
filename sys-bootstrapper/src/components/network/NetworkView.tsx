@@ -116,7 +116,7 @@ export function NetworkView() {
   const showOverviewToolbar = tab === 'overview' || tab === 'interfaces'
 
   return (
-    <div className="view view-wide">
+    <div className="view view-wide view-fluid">
       <div className="tool-header net-header">
         <span className="tool-logo net-logo">
           <IconNetwork />

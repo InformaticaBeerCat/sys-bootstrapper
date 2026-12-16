@@ -1,6 +1,7 @@
 import { useI18n } from '../../contexts/I18nContext'
 import { IconAlert, IconCheckCircle, IconInfo, IconXCircle } from '../../icons'
 import type { ToastVariant } from '../../contexts/ToastContext'
+import { BreakableText } from '../ui/BreakableText'
 
 const VARIANT_ICON: Record<ToastVariant, (props: { className?: string }) => JSX.Element> = {
   success: IconCheckCircle,
@@ -23,7 +24,9 @@ export function Toast({ variant, message, leaving, onDismiss }: ToastProps) {
   return (
     <div className={`toast toast-${variant}${leaving ? ' toast-leaving' : ''}`} role="status">
       <Icon className="toast-icon" />
-      <span className="toast-message">{message}</span>
+      <span className="toast-message">
+        <BreakableText text={message} />
+      </span>
       <button type="button" className="toast-close" onClick={onDismiss} aria-label={t.common.closeNotification}>
         ×
       </button>

@@ -96,6 +96,9 @@ pub struct FileParams {
     db_name: String,
     #[serde(default)]
     domains: String,
+    /// Registro al que pertenece el archivo: si viene, se anota en él dónde quedó guardado.
+    #[serde(default)]
+    id: Option<String>,
 }
 
 fn target_file(app: &AppHandle, tool: &Tool, params: &FileParams) -> Result<PathBuf> {
@@ -188,9 +191,111 @@ impl From<Result<PathBuf>> for SaveFileResult {
     }
 }
 
+/// Anota en el registro el último archivo generado, para mostrar su estado y
+/// abrirlo después. `save_dir` es None si se guardó en la carpeta por defecto.
+fn record_generated(app: &AppHandle, tool: &Tool, id: &str, path: &Path, params: &FileParams) -> Result<()> {
+    let mut items = read_items(app, tool)?;
+    let Some(item) = items.iter_mut().find(|item| has_id(item, id)).and_then(Value::as_object_mut) else {
+        return Ok(());
+    };
+    let save_dir = params.save_dir.as_deref().filter(|dir| !dir.is_empty());
+    item.insert(
+        "generated".into(),
+        serde_json::json!({
+            "path": path,
+            "filename": params.filename,
+            "saveDir": save_dir,
+            "savedAt": crate::now_iso(),
+        }),
+    );
+    write_items(app, tool, &items)
+}
+
 #[tauri::command]
 pub fn tool_save_file(app: AppHandle, tool: &str, params: FileParams) -> SaveFileResult {
-    save_file(&app, tool, &params).into()
+    let result = save_file(&app, tool, &params);
+    if let (Ok(path), Some(id), Ok(tool)) = (&result, &params.id, find(tool)) {
+        // El archivo ya está escrito: si falla anotarlo, el guardado igual cuenta como hecho.
+        if let Err(Error(message)) = record_generated(&app, tool, id, path, &params) {
+            eprintln!("No se pudo anotar el archivo generado: {message}");
+        }
+    }
+    result.into()
+}
+
+fn generated_path(item: &Value) -> Option<PathBuf> {
+    item.get("generated")?.get("path")?.as_str().map(PathBuf::from)
+}
+
+#[derive(Deserialize)]
+pub struct StatusQuery {
+    id: String,
+    /// Lo que se generaría hoy con los datos del registro.
+    content: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FileStatus {
+    id: String,
+    /// none: nunca se generó · missing: se generó pero ya no está ·
+    /// outdated: el archivo no coincide con el registro · current: al día.
+    status: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    path: Option<PathBuf>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    saved_at: Option<String>,
+}
+
+fn file_state(path: Option<&Path>, expected: &str) -> &'static str {
+    match path {
+        None => "none",
+        Some(path) => match fs::read(path) {
+            Ok(bytes) if bytes == expected.as_bytes() => "current",
+            Ok(_) => "outdated",
+            Err(_) => "missing",
+        },
+    }
+}
+
+/// Estado del último archivo generado de cada registro, comparando lo que hay
+/// en disco con lo que se generaría ahora.
+#[tauri::command]
+pub fn tool_files_status(app: AppHandle, tool: &str, queries: Vec<StatusQuery>) -> Result<Vec<FileStatus>> {
+    let items = read_items(&app, find(tool)?)?;
+    Ok(queries
+        .into_iter()
+        .map(|query| {
+            let item = items.iter().find(|item| has_id(item, &query.id));
+            let path = item.and_then(generated_path);
+            let saved_at = item
+                .and_then(|item| item.get("generated")?.get("savedAt")?.as_str())
+                .map(str::to_string);
+            let status = file_state(path.as_deref(), &query.content);
+            FileStatus { id: query.id, status, path, saved_at }
+        })
+        .collect())
+}
+
+/// Muestra el último archivo generado del registro en el gestor de archivos.
+/// Recibe el id y no una ruta: solo se abren rutas que la propia app guardó.
+#[tauri::command]
+pub fn tool_reveal_file(app: AppHandle, tool: &str, id: &str) -> Result<()> {
+    let items = read_items(&app, find(tool)?)?;
+    let path = items
+        .iter()
+        .find(|item| has_id(item, id))
+        .and_then(generated_path)
+        .ok_or_else(|| Error("El registro no tiene un archivo generado".into()))?;
+    if path.exists() {
+        app.opener().reveal_item_in_dir(&path)?;
+    } else if let Some(dir) = path.parent().filter(|dir| dir.exists()) {
+        // El archivo se borró, pero su carpeta sigue ahí.
+        app.opener().open_path(dir.to_string_lossy(), None::<&str>)?;
+    } else {
+        return Err(Error(format!("No existe: {}", path.display())));
+    }
+    Ok(())
 }
 
 #[tauri::command]
@@ -228,5 +333,20 @@ mod tests {
         assert_eq!(folder_name(mysql, ".."), "mysql");
         assert_eq!(folder_name(apache, "., x.com"), "apache");
         assert!(find("../etc").is_err());
+    }
+
+    #[test]
+    fn estado_del_archivo_generado() {
+        let dir = std::env::temp_dir().join(format!("sysb-test-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("db.sql");
+        fs::write(&file, "CREATE DATABASE db;").unwrap();
+
+        assert_eq!(file_state(None, "x"), "none");
+        assert_eq!(file_state(Some(&file), "CREATE DATABASE db;"), "current");
+        assert_eq!(file_state(Some(&file), "CREATE DATABASE otra;"), "outdated");
+        assert_eq!(file_state(Some(&dir.join("no.sql")), "x"), "missing");
+
+        fs::remove_dir_all(&dir).unwrap();
     }
 }

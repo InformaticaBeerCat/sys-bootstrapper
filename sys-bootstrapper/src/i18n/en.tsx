@@ -5,6 +5,7 @@ export const en: Dictionary = {
   common: {
     cancel: 'Cancel',
     loading: 'Loading…',
+    more: (count: number) => `+${count}`,
     loadViewError: "Couldn't load the data for this section.",
     confirm: 'Confirm',
     close: 'Close',
@@ -340,6 +341,26 @@ export const en: Dictionary = {
     internalUse: 'BeerCat internal use'
   },
 
+  generatedFile: {
+    column: 'File',
+    status: {
+      none: 'Not generated',
+      current: 'Generated',
+      outdated: 'Out of date',
+      missing: 'Missing'
+    },
+    hint: {
+      none: 'No file has been generated for this record yet.',
+      current: 'The file matches the record.',
+      outdated: "The file on disk doesn't match what would be generated now: the record changed or the file was edited by hand. Generate it again.",
+      missing: 'The file is no longer at the path where it was saved.'
+    },
+    savedAt: (date: string) => `Saved on ${date}`,
+    reveal: 'Show in folder',
+    copyPath: 'Copy path',
+    pathCopied: 'Path copied to clipboard',
+    revealError: (detail: string) => `Couldn't open the folder: ${detail}`
+  },
   saveFile: {
     whereToSave: 'Where to save?',
     saveIn: 'Save to',

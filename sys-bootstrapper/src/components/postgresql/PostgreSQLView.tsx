@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { SiPostgresql, SiPostgresqlHex } from '@icons-pack/react-simple-icons'
 import type { PostgreSQLScript, PostgreSQLScriptInput } from '../../shared/databases/postgresql'
 import { useI18n } from '../../contexts/I18nContext'
@@ -8,6 +8,10 @@ import { ConfirmModal } from '../modals/ConfirmModal'
 import { PostgreSQLFormModal } from './PostgreSQLFormModal'
 import { PostgreSQLScriptPreviewModal } from './PostgreSQLScriptPreviewModal'
 import { PostgreSQLShowModal } from './PostgreSQLShowModal'
+import { generatePostgreSQLScript } from './generatePostgreSQLScript'
+import { GeneratedFileCell } from '../tools/GeneratedFileCell'
+import { ListCell } from '../tools/ListCell'
+import { useGeneratedFiles } from '../tools/useGeneratedFiles'
 
 type FormState = { mode: 'create' } | { mode: 'edit'; script: PostgreSQLScript }
 
@@ -19,6 +23,9 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
   const { showToast } = useToast()
   const { t } = useI18n()
   const [scripts, setScripts] = useState<PostgreSQLScript[]>(initialScripts)
+  // Lo que generaría hoy cada registro, para comparar con el archivo guardado.
+  const generate = useCallback((item: PostgreSQLScript) => generatePostgreSQLScript(item, t.postgresql.script), [t])
+  const { statuses } = useGeneratedFiles(window.sysBootstrapper.postgresql, scripts, generate)
   const [formState, setFormState] = useState<FormState | null>(null)
   const [showScript, setShowScript] = useState<PostgreSQLScript | null>(null)
   const [sqlScript, setSqlScript] = useState<PostgreSQLScript | null>(null)
@@ -58,8 +65,12 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
     await window.sysBootstrapper.postgresql.openScriptsDir()
   }
 
+  async function handleFileSaved() {
+    setScripts(await window.sysBootstrapper.postgresql.getAll())
+  }
+
   return (
-    <div className="view view-wide">
+    <div className="view view-wide view-fluid">
       <div className="tool-header">
         <span
           className="tool-logo"
@@ -103,13 +114,14 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
                   <th>{t.database.privileges}</th>
                   <th>Preset</th>
                   <th>{t.database.encoding}</th>
-                  <th>{t.common.actions}</th>
+                  <th>{t.generatedFile.column}</th>
+                  <th className="col-actions">{t.common.actions}</th>
                 </tr>
               </thead>
               <tbody>
                 {scripts.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="table-empty">
+                    <td colSpan={8} className="table-empty">
                       {t.database.empty}
                     </td>
                   </tr>
@@ -119,32 +131,52 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
                       <td>{script.dbName}</td>
                       <td>{script.userName}</td>
                       <td>{script.allowedHost}</td>
-                      <td>{script.privileges}</td>
+                      <td>
+                        <ListCell value={script.privileges} />
+                      </td>
                       <td>{t.database.presets[script.preset]}</td>
                       <td>{script.encoding}</td>
                       <td>
+                        <GeneratedFileCell
+                          status={statuses[script.id]}
+                          revealFile={window.sysBootstrapper.postgresql.revealFile}
+                        />
+                      </td>
+                      <td className="col-actions">
                         <div className="row-actions">
-                          <button type="button" className="btn btn-xs" onClick={() => setShowScript(script)}>
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-icon"
+                            onClick={() => setShowScript(script)}
+                            aria-label={t.common.view}
+                            data-tooltip={t.common.view}
+                          >
                             <IconEye />
-                            {t.common.view}
                           </button>
                           <button
                             type="button"
-                            className="btn btn-warning btn-xs"
+                            className="btn btn-warning btn-xs btn-icon"
                             onClick={() => setFormState({ mode: 'edit', script })}
+                            aria-label={t.common.edit}
+                            data-tooltip={t.common.edit}
                           >
                             <IconEdit />
-                            {t.common.edit}
-                          </button>
-                          <button type="button" className="btn btn-xs" onClick={() => setSqlScript(script)}>
-                            <IconTools />
-                            {t.common.generate('.sql')}
                           </button>
                           <button
                             type="button"
-                            className="btn btn-danger btn-xs"
+                            className="btn btn-xs btn-icon"
+                            onClick={() => setSqlScript(script)}
+                            aria-label={t.common.generate('.sql')}
+                            data-tooltip={t.common.generate('.sql')}
+                          >
+                            <IconTools />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-xs btn-icon"
                             onClick={() => setDeleteTarget(script)}
                             aria-label={t.database.deleteTitle}
+                            data-tooltip={t.database.deleteTitle}
                           >
                             <IconTrash />
                           </button>
@@ -170,7 +202,9 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
 
       {showScript && <PostgreSQLShowModal script={showScript} onClose={() => setShowScript(null)} />}
 
-      {sqlScript && <PostgreSQLScriptPreviewModal script={sqlScript} onClose={() => setSqlScript(null)} />}
+      {sqlScript && (
+        <PostgreSQLScriptPreviewModal script={sqlScript} onClose={() => setSqlScript(null)} onSaved={handleFileSaved} />
+      )}
 
       {deleteTarget && (
         <ConfirmModal

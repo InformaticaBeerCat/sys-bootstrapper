@@ -168,6 +168,13 @@
   max-width: 920px;
 }
 
+/* Vistas con tablas: usan todo el ancho disponible (con un tope para
+   monitores ultra anchos). Si aun así no cabe, la tabla hace scroll horizontal
+   dentro de su panel (.table-wrap). */
+.view-fluid {
+  max-width: 1680px;
+}
+
 .view-header {
   margin-bottom: 20px;
 }
@@ -624,6 +631,16 @@
   overflow-x: auto;
 }
 
+/* Las celdas no se parten en varias líneas: con espacio la tabla se reparte el
+   ancho; sin espacio, aparece el scroll horizontal de .table-wrap. */
+.table-wrap td {
+  white-space: nowrap;
+}
+
+.table-wrap .list-cell {
+  flex-wrap: nowrap;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -670,7 +687,74 @@ tbody tr:hover td {
 .row-actions {
   display: flex;
   gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* Botón solo con ícono (acciones de tabla): cuadrado, con tooltip y aria-label. */
+.btn-icon {
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  gap: 0;
+}
+
+.btn-icon svg {
+  font-size: 11.5px;
+}
+
+/* Columna "Archivo" de las herramientas (components/tools/GeneratedFileCell.tsx). */
+.file-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.file-cell-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.badge-icon {
+  gap: 5px;
+  cursor: default;
+}
+
+.badge-icon svg {
+  font-size: 10px;
+}
+
+/* Listas largas en una celda (components/tools/ListCell.tsx). */
+.list-cell {
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.list-cell-more {
+  cursor: default;
+}
+
+/* La columna de acciones queda fija a la derecha: sigue visible aunque la
+   tabla tenga scroll horizontal. Necesita fondo propio para tapar lo que pasa
+   por debajo. */
+.col-actions {
+  position: sticky;
+  right: 0;
+  width: 1%;
+  white-space: nowrap;
+  background: var(--surface);
+  box-shadow: inset 1px 0 0 var(--border);
+}
+
+thead .col-actions {
+  background: var(--surface-alt);
+}
+
+tbody tr:hover td.col-actions {
+  background: #272727;
 }
 
 /* ---------- Record show grid ---------- */
@@ -1298,6 +1382,7 @@ input[type='radio']:disabled {
 
 .toast-message {
   flex: 1;
+  min-width: 0;
   font-size: 12px;
   line-height: 1.45;
   color: var(--text);

@@ -13,12 +13,12 @@ import { Skeleton, SkeletonCard, SkeletonRegion, SkeletonTableRows, SkeletonText
 type ToolKey = 'apache' | 'nginx' | 'caddy' | 'mysql' | 'postgresql' | 'mongodb'
 
 const TOOL_KEYS: Record<string, { key: ToolKey; columns: number; panel: (t: Dictionary) => string }> = {
-  'http-apache': { key: 'apache', columns: 7, panel: (t) => t.httpServer.configurations },
-  'http-nginx': { key: 'nginx', columns: 7, panel: (t) => t.httpServer.configurations },
-  'http-caddy': { key: 'caddy', columns: 6, panel: (t) => t.httpServer.configurations },
-  'db-mysql': { key: 'mysql', columns: 7, panel: () => 'Scripts' },
-  'db-postgresql': { key: 'postgresql', columns: 7, panel: () => 'Scripts' },
-  'db-mongodb': { key: 'mongodb', columns: 7, panel: () => 'Scripts' }
+  'http-apache': { key: 'apache', columns: 8, panel: (t) => t.httpServer.configurations },
+  'http-nginx': { key: 'nginx', columns: 8, panel: (t) => t.httpServer.configurations },
+  'http-caddy': { key: 'caddy', columns: 7, panel: (t) => t.httpServer.configurations },
+  'db-mysql': { key: 'mysql', columns: 8, panel: () => 'Scripts' },
+  'db-postgresql': { key: 'postgresql', columns: 8, panel: () => 'Scripts' },
+  'db-mongodb': { key: 'mongodb', columns: 8, panel: () => 'Scripts' }
 }
 
 export function hasViewSkeleton(view: string): boolean {
@@ -39,7 +39,7 @@ function ToolViewSkeleton({ toolId }: { toolId: string }) {
   if (!tool || !meta) return null
 
   return (
-    <div className="view view-wide">
+    <div className="view view-wide view-fluid">
       <div className="tool-header">
         <span
           className="tool-logo"

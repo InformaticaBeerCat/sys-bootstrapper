@@ -1,3 +1,5 @@
+import type { GeneratedFile } from '../generated-file'
+
 export type CaddyMode = 'static' | 'proxy'
 
 /**
@@ -24,9 +26,13 @@ export interface CaddyServerInput {
 export interface CaddyServer extends CaddyServerInput {
   id: string
   createdAt: string
+  /** Último archivo generado; no existe si nunca se generó. */
+  generated?: GeneratedFile
 }
 
 export interface SaveConfFileParams {
+  /** Registro al que pertenece: el backend anota ahí dónde quedó el archivo. */
+  id?: string
   filename: string
   content: string
   saveDir: string | null

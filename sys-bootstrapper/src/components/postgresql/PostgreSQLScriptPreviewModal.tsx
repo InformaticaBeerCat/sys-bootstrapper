@@ -6,22 +6,26 @@ import { CodeBlock } from '../code/CodeBlock'
 import { ConfirmModal } from '../modals/ConfirmModal'
 import { Modal } from '../modals/Modal'
 import { generatePostgreSQLScript } from './generatePostgreSQLScript'
+import { BreakableText } from '../ui/BreakableText'
 
 interface PostgreSQLScriptPreviewModalProps {
   script: PostgreSQLScript
   onClose: () => void
+  /** Se llama al guardar, para que la vista actualice el estado del archivo. */
+  onSaved?: () => void
 }
 
-export function PostgreSQLScriptPreviewModal({ script, onClose }: PostgreSQLScriptPreviewModalProps) {
+export function PostgreSQLScriptPreviewModal({ script, onClose, onSaved }: PostgreSQLScriptPreviewModalProps) {
   const { showToast } = useToast()
   const { t } = useI18n()
   const content = generatePostgreSQLScript(script, t.postgresql.script)
   const dbName = script.dbName || 'postgresql'
 
-  const [filename, setFilename] = useState(`${dbName}.sql`)
-  const [saveOption, setSaveOption] = useState<'default' | 'custom'>('default')
+  const [filename, setFilename] = useState(script.generated?.filename ?? `${dbName}.sql`)
+  // Si ya se generó antes, se propone el mismo lugar para sobrescribirlo.
+  const [saveOption, setSaveOption] = useState<'default' | 'custom'>(script.generated?.saveDir ? 'custom' : 'default')
   const [defaultSaveDir, setDefaultSaveDir] = useState('')
-  const [customPath, setCustomPath] = useState<string | null>(null)
+  const [customPath, setCustomPath] = useState<string | null>(script.generated?.saveDir ?? null)
   const [saving, setSaving] = useState(false)
   const [pendingOverwritePath, setPendingOverwritePath] = useState<string | null>(null)
 
@@ -39,6 +43,7 @@ export function PostgreSQLScriptPreviewModal({ script, onClose }: PostgreSQLScri
     try {
       const saveDir = saveOption === 'default' ? null : customPath
       const result = await window.sysBootstrapper.postgresql.saveScriptFile({
+        id: script.id,
         filename,
         content,
         saveDir,
@@ -46,6 +51,7 @@ export function PostgreSQLScriptPreviewModal({ script, onClose }: PostgreSQLScri
       })
       if (result.success) {
         showToast(t.saveFile.saved(result.filePath ?? ''), 'success')
+        onSaved?.()
         onClose()
       } else {
         showToast(t.saveFile.saveError(result.error ?? ''), 'danger')
@@ -93,7 +99,10 @@ export function PostgreSQLScriptPreviewModal({ script, onClose }: PostgreSQLScri
           <label className="form-label">{t.saveFile.whereToSave}</label>
           <label className="radio-row">
             <input type="radio" checked={saveOption === 'default'} onChange={() => setSaveOption('default')} />
-            {t.saveFile.saveIn} <code>{defaultSaveDir}</code>
+            {t.saveFile.saveIn}{' '}
+            <code>
+              <BreakableText text={defaultSaveDir} />
+            </code>
           </label>
           <label className="radio-row">
             <input type="radio" checked={saveOption === 'custom'} onChange={() => setSaveOption('custom')} />
@@ -106,7 +115,9 @@ export function PostgreSQLScriptPreviewModal({ script, onClose }: PostgreSQLScri
             <button type="button" className="btn btn-sm" onClick={handleChooseCustomPath}>
               {t.saveFile.chooseTargetFolder}
             </button>
-            <span className="text-xs text-muted">{customPath || t.saveFile.noFolderSelected}</span>
+            <span className="text-xs text-muted path-text">
+              {customPath ? <BreakableText text={customPath} /> : t.saveFile.noFolderSelected}
+            </span>
           </div>
         )}
 
