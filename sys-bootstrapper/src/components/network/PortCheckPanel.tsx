@@ -115,7 +115,7 @@ export function PortCheckPanel() {
                       </td>
                       <td>{probe.service ?? <span className="text-muted">—</span>}</td>
                       <td>
-                        <span className={`badge ${STATE_TONES[probe.state]}`} title={probe.error ?? undefined}>
+                        <span className={`badge ${STATE_TONES[probe.state]}`} data-tooltip={probe.error ?? undefined}>
                           {t.networkView.portStates[probe.state]}
                         </span>
                       </td>

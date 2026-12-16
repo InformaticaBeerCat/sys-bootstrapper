@@ -15,7 +15,7 @@ import {
   type IconProps
 } from '../../icons'
 import { DnsLookupPanel } from './DnsLookupPanel'
-import { formatTime } from './format'
+import { formatTime } from '../../i18n/format'
 import { NetworkInterfacesTab } from './NetworkInterfacesTab'
 import { NetworkOverviewTab } from './NetworkOverviewTab'
 import { NetworkPortsTab } from './NetworkPortsTab'
@@ -129,7 +129,7 @@ export function NetworkView({ initialOverview }: NetworkViewProps) {
             className="btn btn-sm"
             onClick={handleCopyReport}
             disabled={exporting !== null}
-            title={t.networkView.reportHint}
+            data-tooltip={t.networkView.reportHint}
           >
             {exporting === 'copy' ? <IconRefresh className="net-spin" /> : <IconCopy />}
             {t.networkView.copyReport}
@@ -139,7 +139,7 @@ export function NetworkView({ initialOverview }: NetworkViewProps) {
             className="btn btn-primary btn-sm"
             onClick={handleSaveReport}
             disabled={exporting !== null}
-            title={t.networkView.reportHint}
+            data-tooltip={t.networkView.reportHint}
           >
             {exporting === 'save' ? <IconRefresh className="net-spin" /> : <IconFileExport />}
             {t.networkView.exportReport}
@@ -165,7 +165,7 @@ export function NetworkView({ initialOverview }: NetworkViewProps) {
 
       {showOverviewToolbar && overview && (
         <div className="net-toolbar">
-          <span>{t.networkView.collectedAt(formatTime(overview.collectedAt, locale))}</span>
+          <span>{t.networkView.collectedAt(formatTime(overview.collectedAt))}</span>
           <RefreshButton loading={overviewLoading || publicLoading} onClick={refreshOverview} />
         </div>
       )}

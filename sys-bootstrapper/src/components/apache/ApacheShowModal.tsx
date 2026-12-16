@@ -1,6 +1,8 @@
 import type { ApacheServer } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
+import { IconArrowRight } from '../../icons'
+import { formatDateTime } from '../../i18n/format'
 
 interface ApacheShowModalProps {
   server: ApacheServer
@@ -22,7 +24,7 @@ export function ApacheShowModal({ server, onClose }: ApacheShowModalProps) {
       )}
     >
       <div className="record-meta">
-        <span className="text-xs text-muted">{t.common.createdAt(new Date(server.createdAt).toLocaleString(locale))}</span>
+        <span className="text-xs text-muted">{t.common.createdAt(formatDateTime(server.createdAt, locale))}</span>
       </div>
 
       <div className="record-grid">
@@ -39,8 +41,8 @@ export function ApacheShowModal({ server, onClose }: ApacheShowModalProps) {
           <div className="record-grid-value">{server.https ? t.common.enabled : '—'}</div>
         </div>
         <div className="record-grid-item">
-          <div className="record-grid-label">Redirect HTTP → HTTPS</div>
-          <div className="record-grid-value">{server.redirect ? '301 → https' : t.common.no}</div>
+          <div className="record-grid-label">Redirect HTTP <IconArrowRight className="inline-arrow" /> HTTPS</div>
+          <div className="record-grid-value">{server.redirect ? <>301 <IconArrowRight className="inline-arrow" /> https</> : t.common.no}</div>
         </div>
         <div className="record-grid-item">
           <div className="record-grid-label">{server.isProxy ? t.apache.proxyTarget : 'DocumentRoot'}</div>

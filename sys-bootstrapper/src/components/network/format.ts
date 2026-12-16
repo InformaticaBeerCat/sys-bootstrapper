@@ -1,30 +1,6 @@
 import { classifyIp } from '../../shared/network'
 import type { Dictionary } from '../../i18n'
 
-const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
-
-export function formatBytes(bytes: number, locale: string): string {
-  let value = bytes
-  let unit = 0
-  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
-    value /= 1024
-    unit++
-  }
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: unit === 0 ? 0 : 1 }).format(value)} ${BYTE_UNITS[unit]}`
-}
-
-export function formatNumber(value: number, locale: string): string {
-  return new Intl.NumberFormat(locale).format(value)
-}
-
-export function formatTime(iso: string, locale: string): string {
-  return new Date(iso).toLocaleTimeString(locale)
-}
-
-export function formatDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(locale, { dateStyle: 'medium' })
-}
-
 /** "CL" → "Chile" en el idioma de la interfaz. */
 export function countryName(code: string, locale: string): string {
   try {

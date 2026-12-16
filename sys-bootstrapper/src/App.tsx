@@ -11,6 +11,7 @@ import { PostgreSQLView } from './components/postgresql/PostgreSQLView'
 import { MongoDBView } from './components/mongodb/MongoDBView'
 import { NetworkView } from './components/network/NetworkView'
 import { TopLoadingBar } from './components/TopLoadingBar'
+import { TooltipLayer } from './components/ui/TooltipLayer'
 import type { AppConfig } from './shared/config'
 import type { ApacheServer } from './shared/http-servers/apache'
 import type { NginxServer } from './shared/http-servers/nginx'
@@ -132,6 +133,7 @@ export default function App() {
       <TopLoadingBar active={navigating} />
       <Sidebar active={view} onNavigate={handleNavigate} />
       <main className="content">{renderView(view, data, handleNavigate)}</main>
+      <TooltipLayer />
     </div>
   )
 }

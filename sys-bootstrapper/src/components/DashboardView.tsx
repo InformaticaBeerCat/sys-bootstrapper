@@ -105,7 +105,7 @@ export function DashboardView({ config, onNavigate }: DashboardViewProps) {
         {ALL_TOOLS.map((tool) => (
           <button type="button" className="tool-tile" key={tool.id} onClick={() => onNavigate(tool.id as ViewId)}>
             <span className="tool-tile-logo" style={{ background: `${tool.brandColor}22` }}>
-              <tool.Logo size={20} color={tool.brandColor} title={tool.name} />
+              <tool.Logo size={20} color={tool.brandColor} title="" aria-hidden />
             </span>
             <span>{tool.name}</span>
           </button>

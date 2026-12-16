@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import type { TlsCertificateInfo, TlsInspectResult } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
-import { IconAlert, IconCheckCircle, IconLock, IconRefresh, IconXCircle } from '../../icons'
-import { describeNetError, formatDate } from './format'
+import { IconAlert, IconArrowLeft, IconCheckCircle, IconLock, IconRefresh, IconXCircle } from '../../icons'
+import { describeNetError } from './format'
+import { formatDate } from '../../i18n/format'
 import { CopyableValue } from './widgets'
 
 const MAX_VISIBLE_NAMES = 12
@@ -45,7 +46,7 @@ function LeafCertificate({ cert }: { cert: TlsCertificateInfo }) {
               </span>
             ))}
             {hiddenNames > 0 && (
-              <span className="text-muted text-xs" title={cert.altNames.slice(MAX_VISIBLE_NAMES).join(', ')}>
+              <span className="text-muted text-xs" data-tooltip={cert.altNames.slice(MAX_VISIBLE_NAMES).join(', ')}>
                 {t.networkView.moreNames(hiddenNames)}
               </span>
             )}
@@ -173,7 +174,7 @@ export function TlsInspectPanel() {
                       <div className="net-chain-body">
                         <strong>{cert.subject}</strong>
                         <span className="text-muted text-xs">
-                          {cert.selfSigned ? t.networkView.selfSigned : `← ${cert.issuer}`}
+                          {cert.selfSigned ? t.networkView.selfSigned : <><IconArrowLeft className="inline-arrow" /> {cert.issuer}</>}
                         </span>
                       </div>
                       <DaysBadge days={cert.daysRemaining} />

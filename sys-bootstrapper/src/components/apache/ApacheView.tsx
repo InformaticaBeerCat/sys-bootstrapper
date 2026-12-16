@@ -3,7 +3,7 @@ import { SiApache, SiApacheHex } from '@icons-pack/react-simple-icons'
 import type { ApacheServer, ApacheServerInput } from '../../shared/http-servers/apache'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
-import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'
+import { IconArrowRight, IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'
 import { ConfirmModal } from '../modals/ConfirmModal'
 import { ApacheConfPreviewModal } from './ApacheConfPreviewModal'
 import { ApacheFormModal } from './ApacheFormModal'
@@ -62,7 +62,7 @@ export function ApacheView({ initialServers }: ApacheViewProps) {
     <div className="view view-wide">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiApacheHex}22`, boxShadow: `inset 0 0 0 1px ${SiApacheHex}55` }}>
-          <SiApache size={30} color={SiApacheHex} title="Apache" />
+          <SiApache size={30} color={SiApacheHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">Apache</h1>
@@ -118,7 +118,7 @@ export function ApacheView({ initialServers }: ApacheViewProps) {
                       <td>{server.https ? '443' : '—'}</td>
                       <td>{server.isProxy ? `http://${server.proxyTarget}` : server.path || '—'}</td>
                       <td>{server.https ? server.ssl : '—'}</td>
-                      <td>{server.redirect ? '301 → https' : t.common.no}</td>
+                      <td>{server.redirect ? <>301 <IconArrowRight className="inline-arrow" /> https</> : t.common.no}</td>
                       <td>
                         <div className="row-actions">
                           <button type="button" className="btn btn-xs" onClick={() => setShowServer(server)}>

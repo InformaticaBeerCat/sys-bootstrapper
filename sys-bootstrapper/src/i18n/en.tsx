@@ -133,7 +133,7 @@ export const en: Dictionary = {
       vpn: (names: string) => `Tunnel or VPN active: ${names}.`,
       proxy: (rule: string) => `Web traffic goes through a proxy: ${rule}.`,
       macHidden:
-        'macOS hides MAC addresses and the ARP cache from this app. To see them, allow it under System Settings → Privacy & Security → Local Network.',
+        'macOS hides MAC addresses and the ARP cache from this app. To see them, allow it under System Settings › Privacy & Security › Local Network.',
       ipv6: 'Public IPv6 connectivity is available.',
       noIpv6: 'No public IPv6 connectivity (IPv4 only).'
     },
@@ -201,7 +201,7 @@ export const en: Dictionary = {
     router: 'Router',
     noNeighbors: 'The ARP cache is empty.',
     arpRestricted:
-      'macOS is hiding the ARP cache from this app. Allow it under System Settings → Privacy & Security → Local Network, then refresh.',
+      'macOS is hiding the ARP cache from this app. Allow it under System Settings › Privacy & Security › Local Network, then refresh.',
 
     listeningPorts: 'Listening ports',
     listeningHint: 'Services on this machine waiting for connections. "All interfaces" = reachable from the network.',

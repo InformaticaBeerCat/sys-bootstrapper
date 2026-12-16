@@ -1,6 +1,7 @@
 import type { CaddyServer } from '../../shared/http-servers/caddy'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
+import { formatDateTime } from '../../i18n/format'
 
 interface CaddyShowModalProps {
   server: CaddyServer
@@ -22,7 +23,7 @@ export function CaddyShowModal({ server, onClose }: CaddyShowModalProps) {
       )}
     >
       <div className="record-meta">
-        <span className="text-xs text-muted">{t.common.createdAt(new Date(server.createdAt).toLocaleString(locale))}</span>
+        <span className="text-xs text-muted">{t.common.createdAt(formatDateTime(server.createdAt, locale))}</span>
       </div>
 
       <div className="record-grid">

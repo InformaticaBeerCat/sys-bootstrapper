@@ -52,6 +52,7 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
           margin: 0,
           padding: '14px',
           background: 'transparent',
+          fontFamily: 'var(--font-mono)',
           fontSize: '11.5px',
           lineHeight: 1.5
         }}

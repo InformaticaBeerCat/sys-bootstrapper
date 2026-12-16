@@ -25,7 +25,7 @@ function IpCard({ icon, title, address, hint, errorMessage, badge, loading, onRe
     <div className="card net-card">
       <div className="net-card-top">
         <div className="card-icon">{icon}</div>
-        <button type="button" className="net-card-refresh" onClick={onRefresh} disabled={loading} title={t.common.refresh}>
+        <button type="button" className="net-card-refresh" onClick={onRefresh} disabled={loading} data-tooltip={t.common.refresh}>
           <IconRefresh className={loading ? 'net-spin' : ''} />
         </button>
       </div>

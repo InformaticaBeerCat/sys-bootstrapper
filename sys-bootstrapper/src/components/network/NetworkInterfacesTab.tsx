@@ -10,7 +10,7 @@ import {
   IconWifi,
   type IconProps
 } from '../../icons'
-import { formatBytes, formatNumber } from './format'
+import { formatBytes, formatNumber } from '../../i18n/format'
 import { CopyableValue, IpKindBadge } from './widgets'
 
 const KIND_ICONS: Record<InterfaceKind, ComponentType<IconProps>> = {

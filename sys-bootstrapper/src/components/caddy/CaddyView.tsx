@@ -62,7 +62,7 @@ export function CaddyView({ initialServers }: CaddyViewProps) {
     <div className="view view-wide">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiCaddyHex}22`, boxShadow: `inset 0 0 0 1px ${SiCaddyHex}55` }}>
-          <SiCaddy size={30} color={SiCaddyHex} title="Caddy" />
+          <SiCaddy size={30} color={SiCaddyHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">Caddy</h1>

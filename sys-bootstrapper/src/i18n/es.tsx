@@ -140,7 +140,7 @@ export const es = {
       vpn: (names: string) => `Túnel o VPN activo: ${names}.`,
       proxy: (rule: string) => `El tráfico web sale por proxy: ${rule}.`,
       macHidden:
-        'macOS oculta las MAC y la caché ARP a esta app. Para verlas, activa su permiso en Ajustes del Sistema → Privacidad y seguridad → Red local.',
+        'macOS oculta las MAC y la caché ARP a esta app. Para verlas, activa su permiso en Ajustes del Sistema › Privacidad y seguridad › Red local.',
       ipv6: 'Hay conectividad IPv6 pública.',
       noIpv6: 'Sin conectividad IPv6 pública (solo IPv4).'
     },
@@ -208,7 +208,7 @@ export const es = {
     router: 'Router',
     noNeighbors: 'La caché ARP está vacía.',
     arpRestricted:
-      'macOS está ocultando la caché ARP a esta app. Actívala en Ajustes del Sistema → Privacidad y seguridad → Red local y actualiza.',
+      'macOS está ocultando la caché ARP a esta app. Actívala en Ajustes del Sistema › Privacidad y seguridad › Red local y actualiza.',
 
     listeningPorts: 'Puertos en escucha',
     listeningHint: 'Servicios de este equipo esperando conexiones. "Todas las interfaces" = alcanzable desde la red.',

@@ -11,7 +11,7 @@ export function CopyButton({ text }: { text: string }) {
       type="button"
       className="net-copy"
       onClick={() => copy(text)}
-      title={copied ? t.common.copied : t.common.copy}
+      data-tooltip={copied ? t.common.copied : t.common.copy}
       aria-label={t.common.copy}
     >
       {copied ? <IconCheck /> : <IconCopy />}

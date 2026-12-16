@@ -138,7 +138,7 @@ export function NetworkPortsTab() {
                     </td>
                     <td>{socket.service ?? <span className="text-muted">—</span>}</td>
                     <td>{socket.process ?? <span className="text-muted">—</span>}</td>
-                    <td className="mono" title={socket.pids.join(', ')}>
+                    <td className="mono" data-tooltip={socket.pids.join(', ')}>
                       {socket.pids.length === 0
                         ? '—'
                         : socket.pids.length === 1

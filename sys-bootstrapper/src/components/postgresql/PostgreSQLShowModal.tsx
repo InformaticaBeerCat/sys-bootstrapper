@@ -1,6 +1,7 @@
 import type { PostgreSQLScript } from '../../shared/databases/postgresql'
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
+import { formatDateTime } from '../../i18n/format'
 
 interface PostgreSQLShowModalProps {
   script: PostgreSQLScript
@@ -22,7 +23,7 @@ export function PostgreSQLShowModal({ script, onClose }: PostgreSQLShowModalProp
       )}
     >
       <div className="record-meta">
-        <span className="text-xs text-muted">{t.common.createdAt(new Date(script.createdAt).toLocaleString(locale))}</span>
+        <span className="text-xs text-muted">{t.common.createdAt(formatDateTime(script.createdAt, locale))}</span>
       </div>
 
       <div className="record-grid">

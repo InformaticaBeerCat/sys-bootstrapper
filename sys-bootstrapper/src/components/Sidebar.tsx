@@ -41,7 +41,7 @@ function buildNavGroups(t: Dictionary): NavGroup[] {
       items: HTTP_SERVERS.map((tool) => ({
         id: tool.id as ViewId,
         label: tool.name,
-        icon: <tool.Logo size={16} color={tool.brandColor} title={tool.name} />
+        icon: <tool.Logo size={16} color={tool.brandColor} title="" aria-hidden />
       }))
     },
     {
@@ -50,7 +50,7 @@ function buildNavGroups(t: Dictionary): NavGroup[] {
       items: DATABASES.map((tool) => ({
         id: tool.id as ViewId,
         label: tool.name,
-        icon: <tool.Logo size={16} color={tool.brandColor} title={tool.name} />
+        icon: <tool.Logo size={16} color={tool.brandColor} title="" aria-hidden />
       }))
     },
     {

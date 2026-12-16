@@ -64,7 +64,7 @@ export function MongoDBView({ initialScripts }: MongoDBViewProps) {
     <div className="view view-wide">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiMongodbHex}22`, boxShadow: `inset 0 0 0 1px ${SiMongodbHex}55` }}>
-          <SiMongodb size={30} color={SiMongodbHex} title="MongoDB" />
+          <SiMongodb size={30} color={SiMongodbHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">MongoDB</h1>

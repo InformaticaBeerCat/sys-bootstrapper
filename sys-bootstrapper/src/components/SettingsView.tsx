@@ -6,6 +6,7 @@ import { ConfirmModal } from './modals/ConfirmModal'
 import { useI18n } from '../contexts/I18nContext'
 import { useToast } from '../contexts/ToastContext'
 import { Select } from './ui/Select'
+import { formatDateTime } from '../i18n/format'
 
 interface SettingsViewProps {
   config: AppConfig | null
@@ -150,7 +151,7 @@ export function SettingsView({ config: initialConfig, configPath, defaultWorking
           <div>
             {t.settings.lastUpdated}{' '}
             {config && config.updatedAt !== new Date(0).toISOString()
-              ? new Date(config.updatedAt).toLocaleString(locale)
+              ? formatDateTime(config.updatedAt, locale)
               : t.settings.notSavedYet}
           </div>
         </div>

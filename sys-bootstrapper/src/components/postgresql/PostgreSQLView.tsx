@@ -65,7 +65,7 @@ export function PostgreSQLView({ initialScripts }: PostgreSQLViewProps) {
           className="tool-logo"
           style={{ background: `${SiPostgresqlHex}22`, boxShadow: `inset 0 0 0 1px ${SiPostgresqlHex}55` }}
         >
-          <SiPostgresql size={30} color={SiPostgresqlHex} title="PostgreSQL" />
+          <SiPostgresql size={30} color={SiPostgresqlHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">PostgreSQL</h1>

@@ -62,7 +62,7 @@ export function MySQLView({ initialScripts }: MySQLViewProps) {
     <div className="view view-wide">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiMysqlHex}22`, boxShadow: `inset 0 0 0 1px ${SiMysqlHex}55` }}>
-          <SiMysql size={30} color={SiMysqlHex} title="MySQL" />
+          <SiMysql size={30} color={SiMysqlHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">MySQL</h1>

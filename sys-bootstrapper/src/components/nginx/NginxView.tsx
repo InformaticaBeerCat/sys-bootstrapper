@@ -3,7 +3,7 @@ import { SiNginx, SiNginxHex } from '@icons-pack/react-simple-icons'
 import type { NginxServer, NginxServerInput } from '../../shared/http-servers/nginx'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
-import { IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'
+import { IconArrowRight, IconEdit, IconEye, IconFolderOpen, IconPlus, IconTable, IconTools, IconTrash } from '../../icons'
 import { ConfirmModal } from '../modals/ConfirmModal'
 import { NginxConfPreviewModal } from './NginxConfPreviewModal'
 import { NginxFormModal } from './NginxFormModal'
@@ -62,7 +62,7 @@ export function NginxView({ initialServers }: NginxViewProps) {
     <div className="view view-wide">
       <div className="tool-header">
         <span className="tool-logo" style={{ background: `${SiNginxHex}22`, boxShadow: `inset 0 0 0 1px ${SiNginxHex}55` }}>
-          <SiNginx size={30} color={SiNginxHex} title="Nginx" />
+          <SiNginx size={30} color={SiNginxHex} title="" aria-hidden />
         </span>
         <div>
           <h1 className="view-title">Nginx</h1>
@@ -118,7 +118,7 @@ export function NginxView({ initialServers }: NginxViewProps) {
                       <td>{server.https ? '443' : '—'}</td>
                       <td>{server.isProxy ? `http://${server.proxyTarget}` : server.path || '—'}</td>
                       <td>{server.https ? server.ssl : '—'}</td>
-                      <td>{server.redirect ? '301 → https' : t.common.no}</td>
+                      <td>{server.redirect ? <>301 <IconArrowRight className="inline-arrow" /> https</> : t.common.no}</td>
                       <td>
                         <div className="row-actions">
                           <button type="button" className="btn btn-xs" onClick={() => setShowServer(server)}>
