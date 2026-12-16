@@ -10,7 +10,6 @@ import { MySQLView } from './components/mysql/MySQLView'
 import { PostgreSQLView } from './components/postgresql/PostgreSQLView'
 import { MongoDBView } from './components/mongodb/MongoDBView'
 import { NetworkView } from './components/network/NetworkView'
-import { TopLoadingBar } from './components/TopLoadingBar'
 import { TooltipLayer } from './components/ui/TooltipLayer'
 import { ViewSkeleton, hasViewSkeleton } from './components/ui/ViewSkeletons'
 import { useI18n } from './contexts/I18nContext'
@@ -115,7 +114,6 @@ export default function App() {
   // La vista cuyos datos ya llegaron; mientras no coincida con `view`, se muestra su skeleton.
   const [readyView, setReadyView] = useState<ViewId | null>(null)
   const [data, setData] = useState<ViewData>({})
-  const [navigating, setNavigating] = useState(false)
   // Cada navegación tiene un número; si llega la respuesta de una anterior
   // (el usuario ya se fue a otra vista), se descarta.
   const requestRef = useRef(0)
@@ -123,7 +121,6 @@ export default function App() {
   async function goTo(next: ViewId) {
     const request = ++requestRef.current
     setView(next)
-    setNavigating(true)
     try {
       const result = await loadViewData(next)
       if (request !== requestRef.current) return
@@ -132,10 +129,7 @@ export default function App() {
       if (request !== requestRef.current) return
       showToast(t.common.loadViewError, 'danger')
     } finally {
-      if (request === requestRef.current) {
-        setReadyView(next)
-        setNavigating(false)
-      }
+      if (request === requestRef.current) setReadyView(next)
     }
   }
 
@@ -151,7 +145,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <TopLoadingBar active={navigating} />
       <Sidebar active={view} onNavigate={handleNavigate} />
       <main className="content">{renderView(view, data, readyView === view, handleNavigate)}</main>
       <TooltipLayer />
