@@ -3,6 +3,7 @@ import type { PostgreSQLPrivilegePreset, PostgreSQLScriptInput } from '../../sha
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generatePostgreSQLPassword } from './generatePostgreSQLPassword'
+import { Select } from '../ui/Select'
 
 const PRESET_PRIVILEGES: Record<string, string> = {
   produccion: 'SELECT, INSERT, UPDATE, DELETE',
@@ -140,16 +141,16 @@ export function PostgreSQLFormModal({ mode, initialValues, onCancel, onSave }: P
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.database.privilegesPreset}</label>
-          <select
-            className="text-input"
+          <Select<PostgreSQLPrivilegePreset>
             value={values.preset}
-            onChange={(event) => update('preset', event.target.value as PostgreSQLPrivilegePreset)}
-          >
-            <option value="personalizado">{t.database.presets.personalizado}</option>
-            <option value="produccion">{t.postgresql.presetOptions.produccion}</option>
-            <option value="desarrollo">{t.postgresql.presetOptions.desarrollo}</option>
-            <option value="solo_lectura">{t.database.presets.solo_lectura}</option>
-          </select>
+            options={[
+              { value: 'personalizado', label: t.database.presets.personalizado },
+              { value: 'produccion', label: t.postgresql.presetOptions.produccion },
+              { value: 'desarrollo', label: t.postgresql.presetOptions.desarrollo },
+              { value: 'solo_lectura', label: t.database.presets.solo_lectura }
+            ]}
+            onChange={(preset) => update('preset', preset)}
+          />
         </div>
         <div className="form-group">
           <label className="form-label">{t.postgresql.tablePrivilegesInput}</label>
@@ -166,11 +167,15 @@ export function PostgreSQLFormModal({ mode, initialValues, onCancel, onSave }: P
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.postgresql.allowedConnectionsInput}</label>
-          <select className="text-input" value={hostMode} onChange={(event) => handleHostModeChange(event.target.value as HostMode)}>
-            <option value="local">{t.postgresql.hostLocal}</option>
-            <option value="todas">{t.postgresql.hostAll}</option>
-            <option value="custom">{t.postgresql.hostCustom}</option>
-          </select>
+          <Select<HostMode>
+            value={hostMode}
+            options={[
+              { value: 'local', label: t.postgresql.hostLocal },
+              { value: 'todas', label: t.postgresql.hostAll },
+              { value: 'custom', label: t.postgresql.hostCustom }
+            ]}
+            onChange={handleHostModeChange}
+          />
           {hostMode === 'custom' && (
             <input
               className="text-input"
@@ -184,12 +189,16 @@ export function PostgreSQLFormModal({ mode, initialValues, onCancel, onSave }: P
         </div>
         <div className="form-group">
           <label className="form-label">{t.postgresql.encodingInput}</label>
-          <select className="text-input" value={values.encoding} onChange={(event) => update('encoding', event.target.value)}>
-            <option value="UTF8">{t.postgresql.utf8}</option>
-            <option value="LATIN1">LATIN1</option>
-            <option value="SQL_ASCII">SQL_ASCII</option>
-            <option value="WIN1252">WIN1252</option>
-          </select>
+          <Select
+            value={values.encoding}
+            options={[
+              { value: 'UTF8', label: t.postgresql.utf8 },
+              { value: 'LATIN1', label: 'LATIN1' },
+              { value: 'SQL_ASCII', label: 'SQL_ASCII' },
+              { value: 'WIN1252', label: 'WIN1252' }
+            ]}
+            onChange={(encoding) => update('encoding', encoding)}
+          />
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import type { MySQLPrivilegePreset, MySQLScriptInput } from '../../shared/databa
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generateMySQLPassword } from './generateMySQLPassword'
+import { Select } from '../ui/Select'
 
 const PRESET_PRIVILEGES: Record<string, string> = {
   produccion: 'SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, TRIGGER, REFERENCES',
@@ -133,16 +134,16 @@ export function MySQLFormModal({ mode, initialValues, onCancel, onSave }: MySQLF
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.database.privilegesPreset}</label>
-          <select
-            className="text-input"
+          <Select<MySQLPrivilegePreset>
             value={values.preset}
-            onChange={(event) => update('preset', event.target.value as MySQLPrivilegePreset)}
-          >
-            <option value="personalizado">{t.database.presets.personalizado}</option>
-            <option value="produccion">{t.database.presets.produccion}</option>
-            <option value="desarrollo">{t.database.presets.desarrollo}</option>
-            <option value="solo_lectura">{t.database.presets.solo_lectura}</option>
-          </select>
+            options={[
+              { value: 'personalizado', label: t.database.presets.personalizado },
+              { value: 'produccion', label: t.database.presets.produccion },
+              { value: 'desarrollo', label: t.database.presets.desarrollo },
+              { value: 'solo_lectura', label: t.database.presets.solo_lectura }
+            ]}
+            onChange={(preset) => update('preset', preset)}
+          />
         </div>
         <div className="form-group">
           <label className="form-label">{t.database.privileges}</label>
@@ -159,11 +160,15 @@ export function MySQLFormModal({ mode, initialValues, onCancel, onSave }: MySQLF
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">Host</label>
-          <select className="text-input" value={hostMode} onChange={(event) => handleHostModeChange(event.target.value as HostMode)}>
-            <option value="localhost">localhost</option>
-            <option value="%">{t.mysql.allHosts}</option>
-            <option value="custom">{t.database.custom}</option>
-          </select>
+          <Select<HostMode>
+            value={hostMode}
+            options={[
+              { value: 'localhost', label: 'localhost' },
+              { value: '%', label: t.mysql.allHosts },
+              { value: 'custom', label: t.database.custom }
+            ]}
+            onChange={handleHostModeChange}
+          />
           {hostMode === 'custom' && (
             <input
               className="text-input"
@@ -177,15 +182,19 @@ export function MySQLFormModal({ mode, initialValues, onCancel, onSave }: MySQLF
         </div>
         <div className="form-group">
           <label className="form-label">{t.mysql.charsetInput}</label>
-          <select className="text-input" value={values.charset} onChange={(event) => update('charset', event.target.value)}>
-            <option value="utf8mb4">{t.mysql.utf8mb4}</option>
-            <option value="utf8">UTF-8</option>
-            <option value="latin1">Latin1</option>
-            <option value="ascii">ASCII</option>
-            <option value="ucs2">UCS-2</option>
-            <option value="utf16">UTF-16</option>
-            <option value="utf32">UTF-32</option>
-          </select>
+          <Select
+            value={values.charset}
+            options={[
+              { value: 'utf8mb4', label: t.mysql.utf8mb4 },
+              { value: 'utf8', label: 'UTF-8' },
+              { value: 'latin1', label: 'Latin1' },
+              { value: 'ascii', label: 'ASCII' },
+              { value: 'ucs2', label: 'UCS-2' },
+              { value: 'utf16', label: 'UTF-16' },
+              { value: 'utf32', label: 'UTF-32' }
+            ]}
+            onChange={(charset) => update('charset', charset)}
+          />
         </div>
       </div>
 

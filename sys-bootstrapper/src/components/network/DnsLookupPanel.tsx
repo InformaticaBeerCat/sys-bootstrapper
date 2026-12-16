@@ -4,6 +4,7 @@ import { useI18n } from '../../contexts/I18nContext'
 import { IconMagnifyingGlass, IconRefresh } from '../../icons'
 import { describeNetError } from './format'
 import { CopyButton } from './widgets'
+import { Select } from '../ui/Select'
 
 const PRESET_SERVERS = [
   { value: '1.1.1.1', label: 'Cloudflare (1.1.1.1)' },
@@ -69,38 +70,28 @@ export function DnsLookupPanel() {
           <label className="form-label" htmlFor="dns-type">
             {t.networkView.recordType}
           </label>
-          <select
+          <Select<DnsQueryType>
             id="dns-type"
-            className="text-input"
             value={type}
-            onChange={(event) => setType(event.target.value as DnsQueryType)}
-          >
-            {DNS_QUERY_TYPES.map((option) => (
-              <option key={option} value={option}>
-                {typeLabels[option] ?? option}
-              </option>
-            ))}
-          </select>
+            options={DNS_QUERY_TYPES.map((option) => ({ value: option, label: typeLabels[option] ?? option }))}
+            onChange={setType}
+          />
         </div>
         <div className="form-group">
           <label className="form-label" htmlFor="dns-server">
             {t.networkView.dnsServer}
           </label>
-          <select
+          <Select
             id="dns-server"
-            className="text-input"
             value={serverChoice}
-            onChange={(event) => setServerChoice(event.target.value)}
+            options={[
+              { value: '', label: t.networkView.dnsServerSystem },
+              ...PRESET_SERVERS.map((server) => ({ value: server.value, label: server.label })),
+              { value: CUSTOM_SERVER, label: t.networkView.dnsServerCustom }
+            ]}
+            onChange={setServerChoice}
             disabled={!usesServer}
-          >
-            <option value="">{t.networkView.dnsServerSystem}</option>
-            {PRESET_SERVERS.map((server) => (
-              <option key={server.value} value={server.value}>
-                {server.label}
-              </option>
-            ))}
-            <option value={CUSTOM_SERVER}>{t.networkView.dnsServerCustom}</option>
-          </select>
+          />
         </div>
         {usesServer && serverChoice === CUSTOM_SERVER && (
           <div className="form-group">

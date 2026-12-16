@@ -3,6 +3,7 @@ import type { MongoDBRolePreset, MongoDBScriptInput } from '../../shared/databas
 import { useI18n } from '../../contexts/I18nContext'
 import { Modal } from '../modals/Modal'
 import { generateMongoDBPassword } from './generateMongoDBPassword'
+import { Select } from '../ui/Select'
 
 const PRESET_ROLES: Record<string, string> = {
   produccion: 'readWrite',
@@ -157,16 +158,16 @@ export function MongoDBFormModal({ mode, initialValues, onCancel, onSave }: Mong
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.mongodb.rolePreset}</label>
-          <select
-            className="text-input"
+          <Select<MongoDBRolePreset>
             value={values.preset}
-            onChange={(event) => update('preset', event.target.value as MongoDBRolePreset)}
-          >
-            <option value="personalizado">{t.database.presets.personalizado}</option>
-            <option value="produccion">{t.mongodb.presetOptions.produccion}</option>
-            <option value="desarrollo">{t.mongodb.presetOptions.desarrollo}</option>
-            <option value="solo_lectura">{t.mongodb.presetOptions.solo_lectura}</option>
-          </select>
+            options={[
+              { value: 'personalizado', label: t.database.presets.personalizado },
+              { value: 'produccion', label: t.mongodb.presetOptions.produccion },
+              { value: 'desarrollo', label: t.mongodb.presetOptions.desarrollo },
+              { value: 'solo_lectura', label: t.mongodb.presetOptions.solo_lectura }
+            ]}
+            onChange={(preset) => update('preset', preset)}
+          />
         </div>
         <div className="form-group">
           <label className="form-label">{t.mongodb.rolesInput}</label>
@@ -183,15 +184,15 @@ export function MongoDBFormModal({ mode, initialValues, onCancel, onSave }: Mong
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.mongodb.authDbInput}</label>
-          <select
-            className="text-input"
+          <Select<AuthDbMode>
             value={authDbMode}
-            onChange={(event) => setAuthDbMode(event.target.value as AuthDbMode)}
-          >
-            <option value="mismo">{t.mongodb.authDbSame(values.dbName || 'dbName')}</option>
-            <option value="admin">{t.mongodb.authDbAdmin}</option>
-            <option value="custom">{t.database.custom}</option>
-          </select>
+            options={[
+              { value: 'mismo', label: t.mongodb.authDbSame(values.dbName || 'dbName') },
+              { value: 'admin', label: t.mongodb.authDbAdmin },
+              { value: 'custom', label: t.database.custom }
+            ]}
+            onChange={setAuthDbMode}
+          />
           {authDbMode === 'custom' && (
             <input
               className="text-input"
@@ -205,15 +206,15 @@ export function MongoDBFormModal({ mode, initialValues, onCancel, onSave }: Mong
         </div>
         <div className="form-group">
           <label className="form-label">{t.mongodb.bindIpInput}</label>
-          <select
-            className="text-input"
+          <Select<BindIpMode>
             value={bindIpMode}
-            onChange={(event) => handleBindIpModeChange(event.target.value as BindIpMode)}
-          >
-            <option value="local">{t.mongodb.bindIpLocal}</option>
-            <option value="todas">{t.mongodb.bindIpAll}</option>
-            <option value="custom">{t.database.custom}</option>
-          </select>
+            options={[
+              { value: 'local', label: t.mongodb.bindIpLocal },
+              { value: 'todas', label: t.mongodb.bindIpAll },
+              { value: 'custom', label: t.database.custom }
+            ]}
+            onChange={handleBindIpModeChange}
+          />
           {bindIpMode === 'custom' && (
             <input
               className="text-input"

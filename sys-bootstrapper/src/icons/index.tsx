@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowsRotate,
   faCheck,
+  faChevronDown,
   faCircleCheck,
   faCircleInfo,
   faCircleXmark,
@@ -179,4 +180,8 @@ export function IconSitemap(props: IconProps) {
 
 export function IconMagnifyingGlass(props: IconProps) {
   return <FontAwesomeIcon icon={faMagnifyingGlass} {...props} />
+}
+
+export function IconChevronDown(props: IconProps) {
+  return <FontAwesomeIcon icon={faChevronDown} {...props} />
 }

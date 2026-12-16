@@ -5,6 +5,7 @@ import { LOCALE_NAMES } from '../i18n'
 import { ConfirmModal } from './modals/ConfirmModal'
 import { useI18n } from '../contexts/I18nContext'
 import { useToast } from '../contexts/ToastContext'
+import { Select } from './ui/Select'
 
 interface SettingsViewProps {
   config: AppConfig | null
@@ -129,18 +130,13 @@ export function SettingsView({ config: initialConfig, configPath, defaultWorking
         <p className="panel-hint">{t.settings.languageHint}</p>
 
         <div className="field-row">
-          <select
-            className="text-input"
+          <Select<Locale>
             value={locale}
-            onChange={(event) => handleLanguageChange(event.target.value as Locale)}
+            options={LOCALES.map((code) => ({ value: code, label: LOCALE_NAMES[code] }))}
+            onChange={handleLanguageChange}
             disabled={saving}
-          >
-            {LOCALES.map((code) => (
-              <option key={code} value={code}>
-                {LOCALE_NAMES[code]}
-              </option>
-            ))}
-          </select>
+            aria-label={t.settings.language}
+          />
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import type { CaddyMode, CaddyServerInput, CaddyTlsMode } from '../../shared/htt
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import { Modal } from '../modals/Modal'
+import { Select } from '../ui/Select'
 
 const DOMAIN_REGEX = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
@@ -148,16 +149,16 @@ export function CaddyFormModal({ mode, initialValues, onCancel, onSave }: CaddyF
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">TLS / HTTPS</label>
-          <select
-            className="text-input"
+          <Select<CaddyTlsMode>
             value={values.tls}
-            onChange={(event) => update('tls', event.target.value as CaddyTlsMode)}
-          >
-            <option value="auto">{t.caddy.tlsOptions.auto}</option>
-            <option value="internal">{t.caddy.tlsOptions.internal}</option>
-            <option value="custom">{t.caddy.tlsOptions.custom}</option>
-            <option value="off">{t.caddy.tlsOptions.off}</option>
-          </select>
+            options={[
+              { value: 'auto', label: t.caddy.tlsOptions.auto },
+              { value: 'internal', label: t.caddy.tlsOptions.internal },
+              { value: 'custom', label: t.caddy.tlsOptions.custom },
+              { value: 'off', label: t.caddy.tlsOptions.off }
+            ]}
+            onChange={(tls) => update('tls', tls)}
+          />
         </div>
         <label className="check-row" style={{ alignSelf: 'end' }}>
           <input

@@ -4,6 +4,7 @@ import { useI18n } from '../../contexts/I18nContext'
 import { IconCheck, IconCopy } from '../../icons'
 import { Modal } from '../modals/Modal'
 import { buildMongoDBUri, type MongoDBUriScheme } from './buildMongoDBUri'
+import { Select } from '../ui/Select'
 
 interface MongoDBUriModalProps {
   script: MongoDBScript
@@ -54,10 +55,14 @@ export function MongoDBUriModal({ script, onClose }: MongoDBUriModalProps) {
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.mongodb.uri.scheme}</label>
-          <select className="text-input" value={scheme} onChange={(event) => setScheme(event.target.value as MongoDBUriScheme)}>
-            <option value="mongodb">{t.mongodb.uri.schemeStandard}</option>
-            <option value="mongodb+srv">{t.mongodb.uri.schemeSrv}</option>
-          </select>
+          <Select<MongoDBUriScheme>
+            value={scheme}
+            options={[
+              { value: 'mongodb', label: t.mongodb.uri.schemeStandard },
+              { value: 'mongodb+srv', label: t.mongodb.uri.schemeSrv }
+            ]}
+            onChange={setScheme}
+          />
         </div>
         <div className="form-group">
           <label className="form-label">{scheme === 'mongodb+srv' ? t.mongodb.uri.hostSrv : t.mongodb.uri.hostsStandard}</label>

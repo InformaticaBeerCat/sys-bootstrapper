@@ -3,6 +3,7 @@ import type { ApacheServerInput, ApacheSSLMode } from '../../shared/http-servers
 import { useI18n } from '../../contexts/I18nContext'
 import type { Dictionary } from '../../i18n'
 import { Modal } from '../modals/Modal'
+import { Select } from '../ui/Select'
 
 const DOMAIN_REGEX = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
@@ -168,16 +169,16 @@ export function ApacheFormModal({ mode, initialValues, onCancel, onSave }: Apach
       <div className="form-row">
         <div className="form-group">
           <label className="form-label">{t.httpServer.sslCertificate}</label>
-          <select
-            className="text-input"
+          <Select<ApacheSSLMode>
             value={values.ssl}
-            onChange={(event) => update('ssl', event.target.value as ApacheSSLMode)}
+            options={[
+              { value: 'certbot', label: t.httpServer.sslModes.certbot },
+              { value: 'snakeoil', label: t.httpServer.sslModes.snakeoil },
+              { value: 'custom', label: t.httpServer.sslModes.custom }
+            ]}
+            onChange={(ssl) => update('ssl', ssl)}
             disabled={!values.https}
-          >
-            <option value="certbot">{t.httpServer.sslModes.certbot}</option>
-            <option value="snakeoil">{t.httpServer.sslModes.snakeoil}</option>
-            <option value="custom">{t.httpServer.sslModes.custom}</option>
-          </select>
+          />
         </div>
         <label className="check-row" style={{ alignSelf: 'end', opacity: values.https ? 1 : 0.5 }}>
           <input
