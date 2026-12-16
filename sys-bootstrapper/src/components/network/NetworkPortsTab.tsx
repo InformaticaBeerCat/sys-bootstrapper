@@ -3,6 +3,7 @@ import type { ListeningPortsResult, ListeningSocket, SocketExposure } from '../.
 import { useI18n } from '../../contexts/I18nContext'
 import { IconInfo, IconPlug } from '../../icons'
 import { RefreshButton } from './widgets'
+import { SkeletonTableRows } from '../ui/Skeleton'
 
 type ProtocolFilter = 'TCP' | 'UDP' | 'ALL'
 
@@ -122,10 +123,12 @@ export function NetworkPortsTab() {
                     {t.networkView.loadError(data.error)}
                   </td>
                 </tr>
+              ) : !data && loading ? (
+                <SkeletonTableRows rows={8} columns={columns} />
               ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={columns} className="table-empty">
-                    {loading ? t.network.searching : t.networkView.noPorts}
+                    {t.networkView.noPorts}
                   </td>
                 </tr>
               ) : (

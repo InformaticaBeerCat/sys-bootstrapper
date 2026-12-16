@@ -3,6 +3,7 @@ import type { NeighborsResult, RoutesResult } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconAlert, IconRoute, IconSitemap } from '../../icons'
 import { CopyableValue, RefreshButton } from './widgets'
+import { SkeletonTableRows } from '../ui/Skeleton'
 
 export function NetworkRoutesTab({ gatewayAddress }: { gatewayAddress: string | null }) {
   const { t } = useI18n()
@@ -70,10 +71,12 @@ export function NetworkRoutesTab({ gatewayAddress }: { gatewayAddress: string | 
                       {t.networkView.loadError(routes.error)}
                     </td>
                   </tr>
+                ) : !routes && loading ? (
+                  <SkeletonTableRows rows={5} columns={routeColumns} />
                 ) : routeList.length === 0 ? (
                   <tr>
                     <td colSpan={routeColumns} className="table-empty">
-                      {loading ? t.network.searching : t.networkView.noRoutes}
+                      {t.networkView.noRoutes}
                     </td>
                   </tr>
                 ) : (
@@ -140,10 +143,12 @@ export function NetworkRoutesTab({ gatewayAddress }: { gatewayAddress: string | 
                       {t.networkView.loadError(neighbors.error)}
                     </td>
                   </tr>
+                ) : !neighbors && loading ? (
+                  <SkeletonTableRows rows={4} columns={4} />
                 ) : neighborList.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="table-empty">
-                      {loading ? t.network.searching : t.networkView.noNeighbors}
+                      {t.networkView.noNeighbors}
                     </td>
                   </tr>
                 ) : (

@@ -18,6 +18,7 @@ import {
 import { countryName, dnsServerLabel, platformName } from './format'
 import { useConnectionEstimate, useOnlineStatus } from './hooks'
 import { CopyableValue, IpKindBadge } from './widgets'
+import { SkeletonKeyValue, SkeletonRegion } from '../ui/Skeleton'
 
 type FindingTone = 'ok' | 'info' | 'warn' | 'danger'
 
@@ -108,7 +109,9 @@ function InternetPanel({ publicIp, loading }: { publicIp: PublicIpDetails | null
       <p className="panel-hint">{t.networkView.internetHint}</p>
 
       {loading ? (
-        <p className="net-empty">{t.network.searching}</p>
+        <SkeletonRegion label={t.network.searching}>
+          <SkeletonKeyValue rows={6} />
+        </SkeletonRegion>
       ) : !publicIp || (!publicIp.ipv4 && !publicIp.ipv6) ? (
         <div className="status-line warn">
           <IconAlert />

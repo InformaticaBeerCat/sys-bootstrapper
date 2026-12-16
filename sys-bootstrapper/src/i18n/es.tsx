@@ -8,6 +8,8 @@ import type { ReactNode } from 'react'
 export const es = {
   common: {
     cancel: 'Cancelar',
+    loading: 'Cargando…',
+    loadViewError: 'No se pudieron cargar los datos de esta sección.',
     confirm: 'Confirmar',
     close: 'Cerrar',
     closeNotification: 'Cerrar notificación',

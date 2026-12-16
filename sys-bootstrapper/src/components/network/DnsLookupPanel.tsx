@@ -5,6 +5,7 @@ import { IconMagnifyingGlass, IconRefresh } from '../../icons'
 import { describeNetError } from './format'
 import { CopyButton } from './widgets'
 import { Select } from '../ui/Select'
+import { Skeleton, SkeletonRegion, SkeletonText } from '../ui/Skeleton'
 
 const PRESET_SERVERS = [
   { value: '1.1.1.1', label: 'Cloudflare (1.1.1.1)' },
@@ -115,7 +116,15 @@ export function DnsLookupPanel() {
       </form>
       {validationError && <p className="form-error">{validationError}</p>}
 
-      {result && (
+      {loading ? (
+        <SkeletonRegion label={t.common.loading}>
+          <div className="net-result-meta">
+            <Skeleton variant="block" width={110} height={20} radius={10} />
+            <Skeleton width={180} />
+          </div>
+          <SkeletonText lines={3} lastWidth="45%" gap={10} />
+        </SkeletonRegion>
+      ) : result && (
         <>
           <div className="net-result-meta">
             {result.error ? (

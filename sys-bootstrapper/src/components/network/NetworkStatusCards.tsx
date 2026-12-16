@@ -3,6 +3,7 @@ import type { PrivateIpInfo, PublicIpInfo } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { IconCheck, IconCopy, IconGlobe, IconNetwork, IconRefresh, IconShield } from '../../icons'
 import { useCopyToClipboard } from './hooks'
+import { Skeleton } from '../ui/Skeleton'
 
 type BadgeTone = 'warning' | 'neutral'
 
@@ -22,7 +23,7 @@ function IpCard({ icon, title, address, hint, errorMessage, badge, loading, onRe
   const [copied, copy] = useCopyToClipboard()
 
   return (
-    <div className="card net-card">
+    <div className="card net-card" aria-busy={loading || undefined}>
       <div className="net-card-top">
         <div className="card-icon">{icon}</div>
         <button type="button" className="net-card-refresh" onClick={onRefresh} disabled={loading} data-tooltip={t.common.refresh}>
@@ -33,7 +34,11 @@ function IpCard({ icon, title, address, hint, errorMessage, badge, loading, onRe
       <div className="card-label">{title}</div>
 
       <div className="net-card-value-row">
-        <span className="net-card-value">{loading ? t.network.searching : address ?? t.network.unavailable}</span>
+        {loading ? (
+          <Skeleton width="65%" height={18} />
+        ) : (
+          <span className="net-card-value">{address ?? t.network.unavailable}</span>
+        )}
         {address && !loading && (
           <button type="button" className="btn btn-sm" onClick={() => copy(address)}>
             {copied ? <IconCheck /> : <IconCopy />}
@@ -42,13 +47,14 @@ function IpCard({ icon, title, address, hint, errorMessage, badge, loading, onRe
       </div>
 
       <div className="net-card-footer">
-        {badge && (
+        {loading && <Skeleton width="55%" height={10} />}
+        {badge && !loading && (
           <span className={`badge badge-${badge.tone}`}>
             {badge.tone === 'warning' && <IconShield />}
             {badge.label}
           </span>
         )}
-        <span className="card-hint">{loading ? '' : errorMessage ?? hint}</span>
+        {!loading && <span className="card-hint">{errorMessage ?? hint}</span>}
       </div>
     </div>
   )

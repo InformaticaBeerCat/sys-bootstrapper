@@ -5,15 +5,18 @@ import { ALL_TOOLS, DATABASES, HTTP_SERVERS } from '../data/tools'
 import { NetworkStatusCards } from './network/NetworkStatusCards'
 import type { ViewId } from './Sidebar'
 import logo from '../assets/logo.png'
+import { Skeleton } from './ui/Skeleton'
 
 interface DashboardViewProps {
-  config: AppConfig | null
+  /** undefined mientras se lee la configuración por primera vez. */
+  config: AppConfig | null | undefined
   onNavigate: (view: ViewId) => void
 }
 
 export function DashboardView({ config, onNavigate }: DashboardViewProps) {
   const { t } = useI18n()
   const ready = !!config?.workingDirectory
+  const configLoading = config === undefined
 
   return (
     <div className="view view-wide">
@@ -31,10 +34,17 @@ export function DashboardView({ config, onNavigate }: DashboardViewProps) {
               <p>{t.dashboard.tagline}</p>
             </div>
           </div>
-          <span className="dash-welcome-badge">
-            {ready ? <IconCheckCircle /> : <IconAlert />}
-            {ready ? t.dashboard.directoryReady : t.dashboard.directoryMissing}
-          </span>
+          {configLoading ? (
+            <span className="dash-welcome-badge" aria-busy="true" aria-label={t.common.loading}>
+              <Skeleton variant="circle" width={12} height={12} />
+              <Skeleton width={110} />
+            </span>
+          ) : (
+            <span className="dash-welcome-badge">
+              {ready ? <IconCheckCircle /> : <IconAlert />}
+              {ready ? t.dashboard.directoryReady : t.dashboard.directoryMissing}
+            </span>
+          )}
         </div>
 
         <blockquote className="dash-slogan">“{t.dashboard.slogan}”</blockquote>
@@ -82,13 +92,22 @@ export function DashboardView({ config, onNavigate }: DashboardViewProps) {
           <div className="card-hint">{t.dashboard.andCounting}</div>
         </div>
 
-        <div className={`card${ready ? ' card-alt' : ''}`}>
+        <div className={`card${ready ? ' card-alt' : ''}`} aria-busy={configLoading || undefined}>
           <div className="card-icon">
             <IconFolder />
           </div>
           <div className="card-label">{t.dashboard.workingDirectory}</div>
-          <div className="card-value">{ready ? t.dashboard.ready : t.dashboard.pending}</div>
-          <div className="card-hint">{ready ? config?.workingDirectory : t.dashboard.setUpToStart}</div>
+          {configLoading ? (
+            <>
+              <Skeleton width="50%" height={20} style={{ marginBottom: 8 }} />
+              <Skeleton width="75%" height={10} />
+            </>
+          ) : (
+            <>
+              <div className="card-value">{ready ? t.dashboard.ready : t.dashboard.pending}</div>
+              <div className="card-hint">{ready ? config?.workingDirectory : t.dashboard.setUpToStart}</div>
+            </>
+          )}
         </div>
       </div>
 

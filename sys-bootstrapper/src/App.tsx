@@ -12,6 +12,9 @@ import { MongoDBView } from './components/mongodb/MongoDBView'
 import { NetworkView } from './components/network/NetworkView'
 import { TopLoadingBar } from './components/TopLoadingBar'
 import { TooltipLayer } from './components/ui/TooltipLayer'
+import { ViewSkeleton, hasViewSkeleton } from './components/ui/ViewSkeletons'
+import { useI18n } from './contexts/I18nContext'
+import { useToast } from './contexts/ToastContext'
 import type { AppConfig } from './shared/config'
 import type { ApacheServer } from './shared/http-servers/apache'
 import type { NginxServer } from './shared/http-servers/nginx'
@@ -19,7 +22,6 @@ import type { CaddyServer } from './shared/http-servers/caddy'
 import type { MySQLScript } from './shared/databases/mysql'
 import type { PostgreSQLScript } from './shared/databases/postgresql'
 import type { MongoDBScript } from './shared/databases/mongodb'
-import type { NetworkOverview } from './shared/network'
 
 interface ViewData {
   config?: AppConfig
@@ -31,10 +33,12 @@ interface ViewData {
   mysql?: MySQLScript[]
   postgresql?: PostgreSQLScript[]
   mongodb?: MongoDBScript[]
-  network?: NetworkOverview
 }
 
-/** Trae de una sola vez todo lo que la vista destino necesita, antes de mostrarla. */
+/**
+ * Trae lo que la vista necesita. Mientras tanto la vista ya está en pantalla
+ * con su skeleton (o, en el inicio y en Red, con sus propias zonas de carga).
+ */
 async function loadViewData(view: ViewId): Promise<ViewData> {
   switch (view) {
     case 'dashboard':
@@ -59,17 +63,21 @@ async function loadViewData(view: ViewId): Promise<ViewData> {
       return { postgresql: await window.sysBootstrapper.postgresql.getAll() }
     case 'db-mongodb':
       return { mongodb: await window.sysBootstrapper.mongodb.getAll() }
-    case 'network':
-      return { network: await window.sysBootstrapper.network.getOverview() }
     default:
       return {}
   }
 }
 
-function renderView(view: ViewId, data: ViewData, onNavigate: (view: ViewId) => void) {
+function renderView(view: ViewId, data: ViewData, ready: boolean, onNavigate: (view: ViewId) => void) {
+  // Las herramientas y Ajustes toman sus datos solo al montarse, así que hasta
+  // tenerlos se muestra su skeleton en vez de la vista con datos viejos.
+  if (!ready && hasViewSkeleton(view)) return <ViewSkeleton view={view} />
+
   switch (view) {
     case 'dashboard':
-      return <DashboardView config={data.config ?? null} onNavigate={onNavigate} />
+      // undefined = todavía cargando la primera vez (el inicio muestra skeleton
+      // solo en lo que depende de la configuración).
+      return <DashboardView config={ready ? data.config ?? null : data.config} onNavigate={onNavigate} />
     case 'about':
       return <AboutView />
     case 'settings':
@@ -93,28 +101,41 @@ function renderView(view: ViewId, data: ViewData, onNavigate: (view: ViewId) => 
     case 'db-mongodb':
       return <MongoDBView initialScripts={data.mongodb ?? []} />
     case 'network':
-      return <NetworkView initialOverview={data.network ?? null} />
+      // Red carga sus datos por partes y muestra skeleton en cada una.
+      return <NetworkView />
     default:
       return <DashboardView config={data.config ?? null} onNavigate={onNavigate} />
   }
 }
 
 export default function App() {
+  const { t } = useI18n()
+  const { showToast } = useToast()
   const [view, setView] = useState<ViewId>('dashboard')
+  // La vista cuyos datos ya llegaron; mientras no coincida con `view`, se muestra su skeleton.
+  const [readyView, setReadyView] = useState<ViewId | null>(null)
   const [data, setData] = useState<ViewData>({})
   const [navigating, setNavigating] = useState(false)
-  const navigatingRef = useRef(false)
+  // Cada navegación tiene un número; si llega la respuesta de una anterior
+  // (el usuario ya se fue a otra vista), se descarta.
+  const requestRef = useRef(0)
 
   async function goTo(next: ViewId) {
-    navigatingRef.current = true
+    const request = ++requestRef.current
+    setView(next)
     setNavigating(true)
     try {
       const result = await loadViewData(next)
+      if (request !== requestRef.current) return
       setData((prev) => ({ ...prev, ...result }))
-      setView(next)
+    } catch {
+      if (request !== requestRef.current) return
+      showToast(t.common.loadViewError, 'danger')
     } finally {
-      navigatingRef.current = false
-      setNavigating(false)
+      if (request === requestRef.current) {
+        setReadyView(next)
+        setNavigating(false)
+      }
     }
   }
 
@@ -124,7 +145,7 @@ export default function App() {
   }, [])
 
   function handleNavigate(next: ViewId) {
-    if (next === view || navigatingRef.current) return
+    if (next === view) return
     goTo(next)
   }
 
@@ -132,7 +153,7 @@ export default function App() {
     <div className="app-shell">
       <TopLoadingBar active={navigating} />
       <Sidebar active={view} onNavigate={handleNavigate} />
-      <main className="content">{renderView(view, data, handleNavigate)}</main>
+      <main className="content">{renderView(view, data, readyView === view, handleNavigate)}</main>
       <TooltipLayer />
     </div>
   )

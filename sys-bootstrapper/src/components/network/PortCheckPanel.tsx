@@ -3,6 +3,7 @@ import { MAX_PORT_CHECK, parsePortList, type PortCheckResult, type PortState } f
 import { useI18n } from '../../contexts/I18nContext'
 import { IconPlug, IconRefresh } from '../../icons'
 import { describeNetError } from './format'
+import { Skeleton, SkeletonRegion, SkeletonTableRows } from '../ui/Skeleton'
 
 const STATE_TONES: Record<PortState, string> = {
   open: 'badge-success',
@@ -79,7 +80,20 @@ export function PortCheckPanel() {
       </form>
       {validationError && <p className="form-error">{validationError}</p>}
 
-      {result && (
+      {loading ? (
+        <SkeletonRegion label={t.common.loading}>
+          <div className="net-result-meta">
+            <Skeleton variant="block" width={120} height={20} radius={10} />
+          </div>
+          <div className="table-wrap net-result-table">
+            <table>
+              <tbody>
+                <SkeletonTableRows rows={3} columns={4} />
+              </tbody>
+            </table>
+          </div>
+        </SkeletonRegion>
+      ) : result && (
         <>
           <div className="net-result-meta">
             {result.error ? (

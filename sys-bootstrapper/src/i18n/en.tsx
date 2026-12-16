@@ -4,6 +4,8 @@ import type { Dictionary } from './es'
 export const en: Dictionary = {
   common: {
     cancel: 'Cancel',
+    loading: 'Loading…',
+    loadViewError: "Couldn't load the data for this section.",
     confirm: 'Confirm',
     close: 'Close',
     closeNotification: 'Close notification',

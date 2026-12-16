@@ -3,6 +3,7 @@ import type { NetworkOverview, PublicIpDetails } from '../../shared/network'
 import { useI18n } from '../../contexts/I18nContext'
 import { useToast } from '../../contexts/ToastContext'
 import {
+  IconAlert,
   IconCopy,
   IconDashboard,
   IconEthernet,
@@ -23,6 +24,7 @@ import { NetworkRoutesTab } from './NetworkRoutesTab'
 import { PortCheckPanel } from './PortCheckPanel'
 import { TlsInspectPanel } from './TlsInspectPanel'
 import { RefreshButton } from './widgets'
+import { NetworkOverviewSkeleton } from '../ui/ViewSkeletons'
 
 type TabId = 'overview' | 'interfaces' | 'routes' | 'ports' | 'diagnostics'
 
@@ -34,27 +36,27 @@ const TABS: Array<{ id: TabId; Icon: ComponentType<IconProps> }> = [
   { id: 'diagnostics', Icon: IconStethoscope }
 ]
 
-interface NetworkViewProps {
-  initialOverview: NetworkOverview | null
-}
-
-export function NetworkView({ initialOverview }: NetworkViewProps) {
+export function NetworkView() {
   const { t, locale } = useI18n()
   const { showToast } = useToast()
   const [tab, setTab] = useState<TabId>('overview')
   // Las pestañas se montan la primera vez que se abren y después solo se ocultan, para no perder
   // lo cargado (puertos, rutas) ni lo escrito en los formularios de diagnóstico al cambiar de pestaña.
   const [visited, setVisited] = useState<Set<TabId>>(() => new Set(['overview']))
-  const [overview, setOverview] = useState<NetworkOverview | null>(initialOverview)
-  const [overviewLoading, setOverviewLoading] = useState(false)
+  const [overview, setOverview] = useState<NetworkOverview | null>(null)
+  const [overviewLoading, setOverviewLoading] = useState(true)
+  const [overviewError, setOverviewError] = useState<string | null>(null)
   const [publicIp, setPublicIp] = useState<PublicIpDetails | null>(null)
   const [publicLoading, setPublicLoading] = useState(true)
   const [exporting, setExporting] = useState<'copy' | 'save' | null>(null)
 
   const loadOverview = useCallback(async () => {
     setOverviewLoading(true)
+    setOverviewError(null)
     try {
       setOverview(await window.sysBootstrapper.network.getOverview())
+    } catch (error) {
+      setOverviewError(String(error))
     } finally {
       setOverviewLoading(false)
     }
@@ -70,7 +72,7 @@ export function NetworkView({ initialOverview }: NetworkViewProps) {
   }, [])
 
   useEffect(() => {
-    if (!initialOverview) loadOverview()
+    loadOverview()
     loadPublicIp()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -170,8 +172,16 @@ export function NetworkView({ initialOverview }: NetworkViewProps) {
         </div>
       )}
 
-      {!overview ? (
-        <p className="net-empty">{t.networkView.loading}</p>
+      {!overview && (overviewError || !overviewLoading) ? (
+        <div className="panel">
+          <div className="status-line warn">
+            <IconAlert />
+            <span>{t.networkView.loadError(overviewError ?? '—')}</span>
+          </div>
+          <RefreshButton loading={overviewLoading} onClick={loadOverview} />
+        </div>
+      ) : !overview ? (
+        <NetworkOverviewSkeleton />
       ) : (
         <>
           <div hidden={tab !== 'overview'}>

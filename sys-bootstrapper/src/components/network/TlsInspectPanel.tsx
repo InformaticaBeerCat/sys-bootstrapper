@@ -5,6 +5,7 @@ import { IconAlert, IconArrowLeft, IconCheckCircle, IconLock, IconRefresh, IconX
 import { describeNetError } from './format'
 import { formatDate } from '../../i18n/format'
 import { CopyableValue } from './widgets'
+import { Skeleton, SkeletonKeyValue, SkeletonRegion } from '../ui/Skeleton'
 
 const MAX_VISIBLE_NAMES = 12
 /** Umbral típico de alerta de renovación (certbot renueva a los 30 días). */
@@ -132,7 +133,15 @@ export function TlsInspectPanel() {
       </form>
       {validationError && <p className="form-error">{validationError}</p>}
 
-      {result &&
+      {loading ? (
+        <SkeletonRegion label={t.common.loading}>
+          <div className="net-result-meta">
+            <Skeleton variant="circle" width={14} height={14} />
+            <Skeleton width={220} />
+          </div>
+          <SkeletonKeyValue rows={5} />
+        </SkeletonRegion>
+      ) : result &&
         (result.error ? (
           <div className="status-line danger">
             <IconXCircle />
